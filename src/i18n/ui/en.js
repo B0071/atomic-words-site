@@ -36,8 +36,8 @@ export default {
     start: 'Start',
     startFree: 'Start Free\u00a0→',
     shopDrawer: 'Merch Shop (10 Items)\u00a0→',
-    dark: 'Dark',
-    darkMode: 'Dark mode',
+    theme: 'Colour mode',
+    themes: { light: 'Light', dark: 'Dark', reader: 'Reader' },
     openMenu: 'Open menu',
   },
 

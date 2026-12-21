@@ -153,23 +153,23 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 10px 0 12px;
+  gap: 6px;
+  height: 24px; /* same height as the dark-mode switch track */
+  padding: 0 8px 0 9px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-paper);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 }
 
 .lang-select select {
   position: absolute;
-  inset: 0;
+  inset: -10px 0; /* keeps a 44px-tall tap area around the small box */
   width: 100%;
-  height: 100%;
+  height: calc(100% + 20px);
   opacity: 0;
   cursor: pointer;
   font-size: 16px; /* stops iOS zooming in when the list opens */
@@ -282,13 +282,29 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
+  min-width: 32px;
   height: 44px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Visible box matches the 24px theme and language boxes. */
+.hamburger-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 24px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 700;
+  background: var(--bg-paper);
+}
+
+.hamburger-btn[aria-expanded="true"] .hamburger-box,
+.hamburger-btn:hover .hamburger-box {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
 }
 
 .mobile-drawer {
@@ -353,66 +369,71 @@
 }
 
 /* Dark mode on/off switch: a square track with a knob that slides right when on. */
-.theme-switch {
+.theme-seg {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+}
+
+.theme-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
-  padding: 0 6px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
   color: var(--ink);
 }
 
-.theme-switch-track {
-  position: relative;
-  flex-shrink: 0;
-  width: 42px;
+/* Segments share borders: each one after the first overlaps by 1px. */
+.theme-seg-btn + .theme-seg-btn {
+  margin-left: -1px;
+}
+
+.theme-seg-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
   height: 24px;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
   background: var(--bg-paper);
-  transition: background-color 0.16s var(--ease-studio);
+  transition: background-color 0.16s var(--ease-studio), color 0.16s var(--ease-studio);
 }
 
-.theme-switch-knob {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 16px;
-  height: 16px;
-  border-radius: 1px;
+.theme-seg-btn:first-child .theme-seg-box {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.theme-seg-btn:last-child .theme-seg-box {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.theme-seg-btn:hover .theme-seg-box {
+  background: var(--bg-surface);
+}
+
+.theme-seg-btn[aria-checked="true"] .theme-seg-box {
   background: var(--ink);
-  transition: transform 0.16s var(--ease-studio), background-color 0.16s var(--ease-studio);
+  color: var(--bg-paper);
 }
 
-.theme-switch[aria-checked="true"] .theme-switch-track {
-  background: var(--ink);
+.theme-seg-btn:focus-visible {
+  outline: none;
 }
 
-.theme-switch[aria-checked="true"] .theme-switch-knob {
-  transform: translateX(18px);
-  background: var(--bg-paper);
-}
-
-.theme-switch:focus-visible .theme-switch-track {
+.theme-seg-btn:focus-visible .theme-seg-box {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
+  position: relative;
+  z-index: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-switch-track,
-  .theme-switch-knob {
+  .theme-seg-box {
     transition: none;
   }
 }
 
 /* Narrow phones: logo, theme, language and menu must share ~320px,
-   so the theme switch drops its label and the language box tightens. */
+   so the theme and language boxes tighten. */
 
 @media (max-width: 400px) {
   .nav-inner {
@@ -425,26 +446,24 @@
   .nav-controls .btn-pill {
     padding: 0 10px;
   }
-  .theme-switch {
-    padding: 0 2px;
-  }
-  .theme-switch-label {
-    display: none;
-  }
-  .theme-switch-track {
-    width: 36px;
+  .theme-seg-box {
+    width: 24px;
     height: 22px;
   }
-  .theme-switch-knob {
-    width: 14px;
-    height: 14px;
+  .hamburger-btn {
+    min-width: 30px;
   }
-  .theme-switch[aria-checked="true"] .theme-switch-knob {
-    transform: translateX(14px);
+  .hamburger-box {
+    width: 30px;
+    height: 22px;
+  }
+  .brand-mark {
+    gap: 7px;
   }
   .lang-select {
     gap: 5px;
-    padding: 0 7px 0 9px;
+    height: 22px;
+    padding: 0 6px 0 7px;
   }
   /* Long translated toggle labels wrap instead of pushing the page wider. */
   .btn-pill {

@@ -35,8 +35,8 @@ export default {
     start: 'Boshlash',
     startFree: 'Bepul boshlash\u00a0→',
     shopDrawer: 'Merch doʻkoni (10 ta mahsulot)\u00a0→',
-    dark: 'Tun',
-    darkMode: 'Tungi rejim',
+    theme: 'Rang rejimi',
+    themes: { light: 'Yorugʻ', dark: 'Tungi', reader: 'Oʻqish' },
     openMenu: 'Menyuni ochish',
   },
 
