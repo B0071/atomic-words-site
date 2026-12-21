@@ -148,3 +148,52 @@ html[data-theme="dark"] .portrait-halftone {
   font-weight: 800;
   margin-top: 4px;
 }
+
+/* Previous / next persona buttons: square boxes like the header controls. */
+.persona-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  margin: -10px -6px 4px 0;
+}
+
+.persona-stepper-count {
+  margin-right: 8px;
+}
+
+.persona-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 44px;
+  color: var(--ink);
+}
+
+.persona-step-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-paper);
+  transition: background-color 0.16s var(--ease-studio), color 0.16s var(--ease-studio);
+}
+
+.persona-step-btn:hover .persona-step-box,
+.persona-step-btn:active .persona-step-box {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}
+
+.persona-step-btn:focus-visible {
+  outline: none;
+}
+
+.persona-step-btn:focus-visible .persona-step-box {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

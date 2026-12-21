@@ -57,19 +57,46 @@
 .persona-kicker { margin-bottom: 6px; }
 .persona-name { font-size: 1.35rem; }
 .persona-quote {
-  margin: 16px 0 0;
-  padding-left: 12px;
+  margin: 24px 0 0;
+  padding: 2px 0 2px 16px;
   border-left: 3px solid var(--border);
   font-style: italic;
   font-size: 1.1rem;
+  line-height: 1.45;
+}
+/* Each block of the profile gets its own breathing room and a hairline. */
+.persona-block {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-soft);
 }
 .persona-list {
-  margin: 6px 0 0;
+  margin: 10px 0 0;
   padding-left: 18px;
   display: grid;
-  gap: 4px;
+  gap: 8px;
 }
-.stay-put-verdict { margin-top: 16px; border-style: dashed; }
+.persona-helps {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+.persona-help-name {
+  display: block;
+  font-size: 0.95rem;
+}
+.persona-help-text {
+  display: block;
+  margin-top: 2px;
+}
+.persona-not-ideal {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-soft);
+}
+.stay-put-verdict { margin-top: 24px; border-style: dashed; }
 
 /* Fit check */
 .word-test-grid { margin-top: 12px; gap: 8px; }

@@ -51,7 +51,7 @@ function BeforeAfter({ persona, mode, onModeChange }) {
       ]
 
   return (
-    <div className="mt-16">
+    <div className="persona-block">
       <div className="row-between wrap">
         <span className="mono-label">{t.beforeAfter}</span>
         <div role="group" aria-label={t.toggleLabel} className="row gap-6">
@@ -78,10 +78,58 @@ function BeforeAfter({ persona, mode, onModeChange }) {
   )
 }
 
-function PersonaPanel({ persona, mode, onModeChange }) {
+function Chevron({ dir }) {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <path
+        d={dir === 'prev' ? 'M7.5 2 3.5 6l4 4' : 'M4.5 2l4 4-4 4'}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="square"
+      />
+    </svg>
+  )
+}
+
+// Previous / next buttons step through the personas (wrapping around),
+// so readers don't have to go back to the tab list.
+function PersonaStepper({ index, total, prev, next, onStep }) {
+  const t = useT().personas
+  return (
+    <div className="persona-stepper">
+      <span className="mono-label persona-stepper-count">{fill(t.counter, { n: index + 1, total })}</span>
+      <button
+        type="button"
+        className="persona-step-btn"
+        aria-label={fill(t.prevPersona, { name: prev.name })}
+        title={fill(t.prevPersona, { name: prev.name })}
+        onClick={() => onStep(-1)}
+      >
+        <span className="persona-step-box">
+          <Chevron dir="prev" />
+        </span>
+      </button>
+      <button
+        type="button"
+        className="persona-step-btn"
+        aria-label={fill(t.nextPersona, { name: next.name })}
+        title={fill(t.nextPersona, { name: next.name })}
+        onClick={() => onStep(1)}
+      >
+        <span className="persona-step-box">
+          <Chevron dir="next" />
+        </span>
+      </button>
+    </div>
+  )
+}
+
+function PersonaPanel({ persona, mode, onModeChange, stepper }) {
   const t = useT().personas
   return (
     <div className="card-box persona-panel" role="tabpanel" aria-labelledby={`tab-${persona.id}`}>
+      {stepper}
       <div className="row gap-14">
         <div className="persona-portrait-frame">
           <Portrait id={persona.id} label={fill(t.portrait, persona)} />
@@ -101,7 +149,7 @@ function PersonaPanel({ persona, mode, onModeChange }) {
 
       <blockquote className="persona-quote">"{persona.quote}"</blockquote>
 
-      <div className="mt-16">
+      <div className="persona-block">
         <span className="mono-label">{t.problem}</span>
         <ul className="persona-list">
           {persona.problems.map((problem) => (
@@ -110,12 +158,13 @@ function PersonaPanel({ persona, mode, onModeChange }) {
         </ul>
       </div>
 
-      <div className="mt-16">
+      <div className="persona-block">
         <span className="mono-label">{t.helps}</span>
-        <ul className="persona-list gap-6">
+        <ul className="persona-helps">
           {persona.helps.map((h) => (
             <li key={h.feature}>
-              <strong>[{h.feature}]</strong> {h.text}
+              <strong className="persona-help-name">{h.feature}</strong>
+              <span className="persona-help-text">{h.text}</span>
             </li>
           ))}
         </ul>
@@ -127,7 +176,7 @@ function PersonaPanel({ persona, mode, onModeChange }) {
         <BeforeAfter persona={persona} mode={mode} onModeChange={onModeChange} />
       )}
 
-      <p className="muted-copy mt-14">
+      <p className="muted-copy persona-not-ideal">
         <strong>{t.notIdeal}</strong> {persona.notIdealIf}
       </p>
 
@@ -151,6 +200,8 @@ export default function Personas() {
   const tabRefs = useRef({})
 
   const persona = personas.find((p) => p.id === personaId) || personas[0]
+  const index = personas.indexOf(persona)
+  const at = (step) => personas[(index + step + personas.length) % personas.length]
 
   const select = (id, focus = false) => {
     setPersonaId(id)
@@ -212,7 +263,20 @@ export default function Personas() {
           })}
         </div>
         <div>
-          <PersonaPanel persona={persona} mode={mode} onModeChange={setMode} />
+          <PersonaPanel
+            persona={persona}
+            mode={mode}
+            onModeChange={setMode}
+            stepper={
+              <PersonaStepper
+                index={index}
+                total={personas.length}
+                prev={at(-1)}
+                next={at(1)}
+                onStep={(step) => select(at(step).id)}
+              />
+            }
+          />
         </div>
       </div>
     </Section>

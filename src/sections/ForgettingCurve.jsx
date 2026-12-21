@@ -171,6 +171,7 @@ function PaceCalculator() {
           max="45"
           step="5"
           value={minutes}
+          style={{ '--fill': `${((minutes - 5) / 40) * 100}%` }}
           onChange={(e) => setMinutes(Number(e.target.value))}
         />
       </div>
@@ -184,6 +185,7 @@ function PaceCalculator() {
           max="12"
           step="1"
           value={months}
+          style={{ '--fill': `${((months - 1) / 11) * 100}%` }}
           onChange={(e) => setMonths(Number(e.target.value))}
         />
       </div>
