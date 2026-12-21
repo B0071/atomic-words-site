@@ -1,19 +1,19 @@
 /* Additive styles for Collocation Lab & accessible tooltips (both @media and html[data-preview]) */
 .aw-lab-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   margin-top: 20px;
 }
 
 @media (min-width: 768px) {
   html[data-preview="desktop"] .aw-lab-grid {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
 }
 
 html[data-preview="mobile"] .aw-lab-grid {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .aw-chip-row {

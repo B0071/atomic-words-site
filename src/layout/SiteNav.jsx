@@ -109,7 +109,7 @@ export default function SiteNav({ theme, onToggleTheme, preview, onPreviewChange
         <div className="nav-controls">
           <button
             type="button"
-            className="btn-pill"
+            className="btn-pill nav-preview-btn"
             aria-pressed={preview === 'desktop'}
             title="Desktop preview"
             onClick={() => onPreviewChange('desktop')}
@@ -118,7 +118,7 @@ export default function SiteNav({ theme, onToggleTheme, preview, onPreviewChange
           </button>
           <button
             type="button"
-            className="btn-pill"
+            className="btn-pill nav-preview-btn"
             aria-pressed={preview === 'mobile'}
             title="390px Mobile preview"
             onClick={() => onPreviewChange('mobile')}
