@@ -10,7 +10,7 @@ function StayPutVerdict() {
   const t = useT().personas
   const [bookmarked, setBookmarked] = useState(false)
   return (
-    <div className="card-flat stay-put-verdict">
+    <div className="card-flat stay-put-verdict persona-ba">
       <span className="mono-label">{t.verdict}</span>
       <h3 className="mt-4">{t.verdictTitle}</h3>
       <p className="muted-copy mt-6">{t.verdictBody}</p>
@@ -51,7 +51,7 @@ function BeforeAfter({ persona, mode, onModeChange }) {
       ]
 
   return (
-    <div className="persona-block">
+    <div className="persona-block persona-ba">
       <div className="row-between wrap">
         <span className="mono-label">{t.beforeAfter}</span>
         <div role="group" aria-label={t.toggleLabel} className="row gap-6">
@@ -80,7 +80,7 @@ function BeforeAfter({ persona, mode, onModeChange }) {
 
 function Chevron({ dir }) {
   return (
-    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true">
       <path
         d={dir === 'prev' ? 'M7.5 2 3.5 6l4 4' : 'M4.5 2l4 4-4 4'}
         fill="none"
@@ -130,7 +130,7 @@ function PersonaPanel({ persona, mode, onModeChange, stepper }) {
   return (
     <div className="card-box persona-panel" role="tabpanel" aria-labelledby={`tab-${persona.id}`}>
       {stepper}
-      <div className="row gap-14">
+      <div className="row gap-14 persona-head">
         <div className="persona-portrait-frame">
           <Portrait id={persona.id} label={fill(t.portrait, persona)} />
         </div>
@@ -149,7 +149,7 @@ function PersonaPanel({ persona, mode, onModeChange, stepper }) {
 
       <blockquote className="persona-quote">"{persona.quote}"</blockquote>
 
-      <div className="persona-block">
+      <div className="persona-block persona-problems">
         <span className="mono-label">{t.problem}</span>
         <ul className="persona-list">
           {persona.problems.map((problem) => (
@@ -158,7 +158,7 @@ function PersonaPanel({ persona, mode, onModeChange, stepper }) {
         </ul>
       </div>
 
-      <div className="persona-block">
+      <div className="persona-block persona-helps-block">
         <span className="mono-label">{t.helps}</span>
         <ul className="persona-helps">
           {persona.helps.map((h) => (
@@ -180,7 +180,7 @@ function PersonaPanel({ persona, mode, onModeChange, stepper }) {
         <strong>{t.notIdeal}</strong> {persona.notIdealIf}
       </p>
 
-      <div className="row-wrap gap-10 mt-16">
+      <div className="row-wrap gap-10 persona-ctas">
         <a href="#pricing" className="btn-solid">
           {t.startFree}
         </a>
@@ -262,7 +262,7 @@ export default function Personas() {
             )
           })}
         </div>
-        <div>
+        <div className="persona-panel-wrap">
           <PersonaPanel
             persona={persona}
             mode={mode}

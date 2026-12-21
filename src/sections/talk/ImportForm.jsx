@@ -3,20 +3,20 @@ import Ticket from '../../components/Ticket'
 import { useMockSubmit } from '../../hooks/useMockSubmit'
 import { isEmail } from '../../hooks/validation'
 import { useT } from '../../i18n/useI18n'
+import { ChipPicker, MoreDetails } from './FormBits'
 
 // Keys; the labels are in the interface strings (importForm.apps / .scopes).
 const APPS = ['anki', 'quizlet', 'memrise', 'drops', 'duolingo', 'docs', 'paper', 'other']
 const SCOPES = ['all', 'difficult', 'unsure']
 const LEVELS = ['A2', 'B1', 'B2', 'C1', 'C2']
-const PLANS = ['Free', 'Pro', 'Believer'] // plan names are not translated
 const MAX_FILE_BYTES = 10 * 1024 * 1024
 
 export default function ImportForm() {
-  const all = useT()
-  const t = all.importForm
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
+  const t = useT().importForm
   const [app, setApp] = useState(APPS[0])
+  const [scope, setScope] = useState(SCOPES[0])
+  const [level, setLevel] = useState('B2')
+  const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
   const [fileMeta, setFileMeta] = useState('') // file name and size, or 'tooBig'
   const [errors, setErrors] = useState({})
@@ -40,91 +40,70 @@ export default function ImportForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    const next = { name: !name.trim(), email: !isEmail(email), consent: !consent }
+    const next = { email: !isEmail(email), consent: !consent }
     setErrors(next)
-    if (next.name || next.email || next.consent) return
+    if (next.email || next.consent) return
     submit(() => setSubmitted(true))
   }
 
   return (
     <>
       <h3>{t.title}</h3>
-      <form noValidate onSubmit={handleSubmit}>
+      <p className="muted-copy mt-4">{t.intro}</p>
+      <form noValidate className="talk-form" onSubmit={handleSubmit}>
         {/* Honeypot: real users never see or fill this. */}
         <input type="text" name="website_hp" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />
-        <div className="grid-2">
-          <div className="form-field">
-            <label htmlFor="impName">{t.name}</label>
-            <input type="text" id="impName" required value={name} onChange={(e) => setName(e.target.value)} />
-            <span className="field-error">{errors.name && t.errName}</span>
-          </div>
-          <div className="form-field">
-            <label htmlFor="impEmail">{t.email}</label>
-            <input type="email" id="impEmail" required value={email} onChange={(e) => setEmail(e.target.value)} />
-            <span className="field-error">{errors.email && t.errEmail}</span>
-          </div>
-        </div>
-        <div className="grid-2">
-          <div className="form-field">
-            <label htmlFor="impApp">{t.app}</label>
-            <select id="impApp" value={app} onChange={(e) => setApp(e.target.value)}>
-              {APPS.map((a) => (
-                <option key={a} value={a}>
-                  {t.apps[a]}
-                </option>
-              ))}
-            </select>
-          </div>
-          {app === 'other' && (
-            <div className="form-field">
-              <label htmlFor="impOtherText">{t.other}</label>
-              <input type="text" id="impOtherText" />
-            </div>
-          )}
-          <div className="form-field">
-            <label htmlFor="impCount">{t.count}</label>
-            <input type="number" id="impCount" min="1" max="50000" placeholder={t.countPlaceholder} />
-          </div>
-        </div>
+
+        <ChipPicker
+          label={t.app}
+          options={APPS.map((a) => ({ value: a, label: t.apps[a] }))}
+          value={app}
+          onChange={setApp}
+        />
+
         <div className="form-field">
-          <label htmlFor="impFile">{t.file}</label>
-          <input type="file" id="impFile" accept=".csv,.txt,.apkg" ref={fileRef} onChange={handleFile} />
-          <div className="mono-label mt-4">{fileMeta === 'tooBig' ? t.fileTooBig : fileMeta}</div>
-          <input type="url" id="impLink" placeholder={t.link} className="mt-8" />
+          <label htmlFor="impFile" className="drop-zone">
+            <span className="drop-zone-title">{t.file}</span>
+            <span className="mono-label">{fileMeta === 'tooBig' ? t.fileTooBig : fileMeta || t.fileHint}</span>
+          </label>
+          <input
+            type="file"
+            id="impFile"
+            className="drop-zone-input"
+            accept=".csv,.txt,.apkg"
+            ref={fileRef}
+            onChange={handleFile}
+          />
+          <input type="url" id="impLink" placeholder={t.link} aria-label={t.link} className="mt-8" />
         </div>
-        <fieldset className="import-scope">
-          <legend className="mono-label">{t.scope}</legend>
-          {SCOPES.map((scope, i) => (
-            <span key={scope}>
-              <label className={i < SCOPES.length - 1 ? 'import-scope-option' : undefined}>
-                <input type="radio" name="impScope" value={scope} defaultChecked={i === 0} /> {t.scopes[scope]}
-              </label>{' '}
-            </span>
-          ))}
-        </fieldset>
-        <div className="grid-2">
-          <div className="form-field">
-            <label htmlFor="impLevel">{t.level}</label>
-            <select id="impLevel" defaultValue="B2">
-              {LEVELS.map((l) => (
-                <option key={l}>{l}</option>
-              ))}
-            </select>
-          </div>
-          <div className="form-field">
-            <label htmlFor="impPlan">{t.plan}</label>
-            <select id="impPlan" defaultValue="Pro">
-              {PLANS.map((p) => (
-                <option key={p}>{p}</option>
-              ))}
-              <option value="none">{t.notYet}</option>
-            </select>
-          </div>
-        </div>
+
         <div className="form-field">
-          <label htmlFor="impNotes">{t.notes}</label>
-          <textarea id="impNotes" rows="3" />
+          <label htmlFor="impEmail">{t.email}</label>
+          <input
+            type="email"
+            id="impEmail"
+            required
+            placeholder="you@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <span className="field-error">{errors.email && t.errEmail}</span>
         </div>
+
+        <MoreDetails label={t.more}>
+          <ChipPicker
+            label={t.scope}
+            options={SCOPES.map((s) => ({ value: s, label: t.scopes[s] }))}
+            value={scope}
+            onChange={setScope}
+          />
+          <ChipPicker label={t.level} options={LEVELS.map((l) => ({ value: l, label: l }))} value={level} onChange={setLevel} />
+          <div className="form-field">
+            <label htmlFor="impNotes">{t.notes}</label>
+            <textarea id="impNotes" rows="2" />
+          </div>
+        </MoreDetails>
+
         <div className="form-field">
           <label className="consent-label">
             <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
@@ -132,6 +111,7 @@ export default function ImportForm() {
           </label>
           <span className="field-error">{errors.consent && t.errConsent}</span>
         </div>
+
         <button type="submit" className="btn-solid" disabled={pending}>
           {pending ? t.submitting : t.submit}
         </button>

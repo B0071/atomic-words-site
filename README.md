@@ -25,7 +25,7 @@ src/
     uz/, ru/         the same content in Uzbek and Russian
   i18n/              language switch logic; ui/en.js, ui/uz.js, ui/ru.js hold the interface text
   sections/          one component per page section (Hero, Personas, Pricing, …)
-    talk/            the four "Talk to us" forms and the Idea Board
+    talk/            the four short "Talk to us" forms (chips + optional details)
   layout/            nav, footer, scroll progress bar, sticky mobile CTA
   shop/              merch shop view and cart drawer
   components/        shared pieces: Section, SectionHeader, Portrait, BrickLogo, Ticket
@@ -53,5 +53,5 @@ This is a vision mockup: figures, testimonials and prices are sample data, and n
 - Every form (import request, idea, comparison request, bug report, sign-up, 30-day reminder) only shows a
   confirmation. Forms that wait before confirming go through `src/hooks/useMockSubmit.js`, so wiring up a
   real backend starts there.
-- Idea Board votes, new ideas, the comparison tracker and the cart reset when the page reloads.
+- Form input and the cart reset when the page reloads.
 - Audio clips and checkout are placeholders.

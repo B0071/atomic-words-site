@@ -159,14 +159,16 @@ html[data-theme="dark"] .portrait-halftone {
 }
 
 .persona-stepper-count {
-  margin-right: 8px;
+  margin-right: 10px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .persona-step-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px;
+  min-width: 46px;
   min-height: 44px;
   color: var(--ink);
 }
@@ -175,8 +177,8 @@ html[data-theme="dark"] .portrait-halftone {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 28px;
+  width: 42px;
+  height: 36px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-paper);
@@ -196,4 +198,58 @@ html[data-theme="dark"] .portrait-halftone {
 .persona-step-btn:focus-visible .persona-step-box {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
+}
+
+.persona-ctas {
+  margin-top: 16px;
+}
+
+/* Wide profile card: two columns so the card is shorter.
+     [photo + name] [counter + arrows]
+     [photo + name] [quote          ]
+     [problems    ] [how it helps   ]
+     [before / after, full width    ]
+     [not ideal if] [buttons        ]
+   Phones keep the single column above. */
+.persona-panel-wrap {
+  container-type: inline-size;
+}
+
+@container (min-width: 600px) {
+  .persona-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "head step"
+      "head quote"
+      "prob help"
+      "ba ba"
+      "note cta";
+    column-gap: 28px;
+    align-items: start;
+  }
+  .persona-stepper { grid-area: step; margin-bottom: 0; }
+  .persona-head { grid-area: head; }
+  .persona-quote { grid-area: quote; margin-top: 4px; }
+  .persona-problems { grid-area: prob; }
+  .persona-helps-block { grid-area: help; }
+  .persona-ba { grid-area: ba; }
+  .persona-not-ideal { grid-area: note; }
+  .persona-ctas {
+    grid-area: cta;
+    justify-content: flex-end;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-soft);
+    align-self: stretch;
+    align-content: flex-start;
+  }
+  .persona-block,
+  .persona-not-ideal {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+  .persona-helps {
+    gap: 10px;
+  }
 }

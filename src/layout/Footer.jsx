@@ -5,7 +5,6 @@ const LINKS = [
   ['#faq', 'terms'],
   ['#pricing', 'refunds'],
   ['#talk-to-us', 'contact'],
-  ['#roadmap', 'roadmap'],
 ]
 
 export default function Footer() {
