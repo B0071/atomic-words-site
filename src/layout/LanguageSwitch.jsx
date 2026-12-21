@@ -1,75 +1,30 @@
-import { useEffect, useRef, useState } from 'react'
 import { LANGUAGES } from '../i18n/languages'
 import { useLanguage, useT } from '../i18n/useI18n'
 
-// Header pill ("EN ▾") that opens a short menu of languages.
+// Header language picker in the style of a select box: the closed box shows
+// only the short code ("EN ⇕") to stay compact, and the browser's own list
+// opens with the full names ("EN · English"). The real <select> sits on top,
+// invisible, so it keeps native keyboard and phone behaviour.
 export default function LanguageSwitch() {
   const { lang, setLang } = useLanguage()
   const t = useT()
-  const [open, setOpen] = useState(false)
-  const wrapRef = useRef(null)
-  const buttonRef = useRef(null)
   const current = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0]
 
-  // Close on a click outside or on Escape.
-  useEffect(() => {
-    if (!open) return undefined
-    const onPointer = (e) => {
-      if (!wrapRef.current?.contains(e.target)) setOpen(false)
-    }
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setOpen(false)
-        buttonRef.current?.focus()
-      }
-    }
-    document.addEventListener('pointerdown', onPointer)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('pointerdown', onPointer)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
-
-  const choose = (code) => {
-    setLang(code)
-    setOpen(false)
-    buttonRef.current?.focus()
-  }
-
   return (
-    <div className="lang-switch" ref={wrapRef}>
-      <button
-        ref={buttonRef}
-        type="button"
-        className="btn-pill lang-switch-btn"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls="langMenu"
-        aria-label={`${t.lang.label}: ${current.name}`}
-        onClick={() => setOpen((o) => !o)}
-      >
+    <div className="lang-select">
+      <span className="lang-select-code" aria-hidden="true">
         {current.short}
-        <span className="lang-switch-caret" aria-hidden="true">
-          ▾
-        </span>
-      </button>
-      <div className={`lang-menu${open ? ' open' : ''}`} id="langMenu" role="menu" aria-label={t.lang.label}>
+      </span>
+      <svg className="lang-select-arrows" width="8" height="12" viewBox="0 0 8 12" aria-hidden="true">
+        <path d="M1 4.5 L4 1.5 L7 4.5 M1 7.5 L4 10.5 L7 7.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+      <select id="langSelect" aria-label={t.lang.label} value={lang} onChange={(e) => setLang(e.target.value)}>
         {LANGUAGES.map((l) => (
-          <button
-            key={l.code}
-            type="button"
-            role="menuitemradio"
-            aria-checked={l.code === lang}
-            lang={l.code}
-            className="lang-menu-item"
-            onClick={() => choose(l.code)}
-          >
-            <span className="font-mono">{l.short}</span>
-            <span>{l.name}</span>
-          </button>
+          <option key={l.code} value={l.code} lang={l.code}>
+            {l.short} · {l.name}
+          </option>
         ))}
-      </div>
+      </select>
     </div>
   )
 }

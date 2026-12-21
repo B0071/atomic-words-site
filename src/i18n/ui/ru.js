@@ -36,8 +36,7 @@ export default {
     startFree: 'Начать бесплатно\u00a0→',
     shopDrawer: 'Магазин мерча (10 товаров)\u00a0→',
     dark: 'Тёмная',
-    light: 'Светлая',
-    themeToggle: 'Переключить тёмную или светлую тему',
+    darkMode: 'Тёмная тема',
     openMenu: 'Открыть меню',
   },
 

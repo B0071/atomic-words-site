@@ -111,16 +111,20 @@ export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
         </nav>
 
         <div className="nav-controls">
+          {/* On/off switch: on = dark mode. */}
           <button
             type="button"
-            className="btn-pill"
-            aria-pressed={theme === 'dark'}
-            aria-label={t.themeToggle}
+            role="switch"
+            className="theme-switch"
+            aria-checked={theme === 'dark'}
+            aria-label={t.darkMode}
             onClick={onToggleTheme}
           >
-            <span className="theme-label">{theme === 'dark' ? t.light : t.dark}</span>
-            <span className="theme-icon" aria-hidden="true">
-              {theme === 'dark' ? '☀' : '☾'}
+            <span className="theme-switch-label" aria-hidden="true">
+              {t.dark}
+            </span>
+            <span className="theme-switch-track" aria-hidden="true">
+              <span className="theme-switch-knob" />
             </span>
           </button>
           <LanguageSwitch />

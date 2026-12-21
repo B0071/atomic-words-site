@@ -36,8 +36,7 @@ export default {
     startFree: 'Bepul boshlash\u00a0→',
     shopDrawer: 'Merch doʻkoni (10 ta mahsulot)\u00a0→',
     dark: 'Tun',
-    light: 'Kun',
-    themeToggle: 'Tungi yoki kunduzgi rejimni almashtirish',
+    darkMode: 'Tungi rejim',
     openMenu: 'Menyuni ochish',
   },
 
