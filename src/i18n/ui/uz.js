@@ -10,7 +10,6 @@ export default {
 
   lang: {
     label: 'Til',
-    footerLabel: 'TIL:',
   },
 
   nav: {

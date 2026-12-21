@@ -111,7 +111,6 @@ export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
         </nav>
 
         <div className="nav-controls">
-          <LanguageSwitch />
           <button
             type="button"
             className="btn-pill"
@@ -124,6 +123,7 @@ export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
               {theme === 'dark' ? '☀' : '☾'}
             </span>
           </button>
+          <LanguageSwitch />
           <button
             type="button"
             className="hamburger-btn"
