@@ -4,7 +4,7 @@ export const faqs = [
   { q: "Gʻishtlar qanday yaratiladi?", a: "Har safar bitta soʻz tabiiy ibora yoki birikma bilan — hech qachon yakshanbadagi 30 soʻzlik roʻyxat emas." },
   { q: "Rejalashtirish algoritmi qanday ishlaydi?", a: "Takrorlarni 80–85% eslash oraligʻiga moslab rejalashtiradi va kelgusi takrorlar sonini tekislaydi, shunda kunlik mashgʻulot xotirjam oʻtadi." },
   { q: "Anki yoki Quizletʼdan import qilsa boʻladimi?", a: "Ha. Free tarifida 50 tagacha soʻzni konsyerj orqali import qilish mumkin; Pro mustaqil CSV va cheksiz konsyerj importini qoʻshadi." },
-  { q: "Oflayn rejim bormi?", a: "Oflayn rejim Gʻoyalar taxtasida “Rejada” holatida; bu konsept-maketda faol takrorlar uchun internet kerak." },
+  { q: "Oflayn rejim bormi?", a: "Hozircha yoʻq. Oflayn rejim rejada; hozir takrorlash uchun internet kerak." },
   { q: "Qaysi platformalar qoʻllab-quvvatlanadi?", a: "Kompyuter va mobil brauzerlar uchun moslashuvchan veb-sayt." },
   { q: "Maʼlumotlarimni eksport qila olamanmi?", a: "Ha — Pro va Believer tariflarida CSV va toʻplam eksporti bor, soʻzlaringiz doim sizniki boʻlib qoladi." },
   { q: "Obunani bekor qilish qanday?", a: "Keyingi toʻlovdan oldin istalgan vaqtda bir bosishda bekor qiling; hech qanday majburiy shartnoma yoʻq." },

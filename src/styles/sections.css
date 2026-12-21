@@ -170,22 +170,105 @@
 /* Final CTA */
 .persona-portrait-frame.founder-portrait { width: 56px; height: 56px; }
 
-/* Talk to us */
-.import-scope {
-  border: 1px solid var(--border-soft);
-  padding: 10px 12px;
-  margin-bottom: 14px;
+/* Talk to us: short forms with quick-pick chips */
+.talk-card { max-width: 760px; }
+.talk-form { margin-top: 18px; }
+.talk-form .form-field { margin-bottom: 18px; }
+
+.form-chips { margin-bottom: 18px; }
+.form-chips .aw-chip-row { margin-top: 8px; }
+.form-chips-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
 }
-.import-scope-option { margin-right: 16px; }
+.form-chips-inline {
+  align-self: center;
+  color: var(--ink-muted);
+  margin-right: 2px;
+}
+
+/* A big dashed target instead of a bare file input. The real input is
+   visually hidden but still focusable and announced. */
+.form-field .drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 96px;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-surface);
+  text-align: center;
+  text-transform: none;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease-studio);
+}
+.form-field .drop-zone:hover { background: var(--bg-paper); }
+.form-field .drop-zone-sm { min-height: 64px; padding: 10px 12px; }
+.drop-zone-title {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+}
+.drop-zone-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.form-field:has(.drop-zone-input:focus-visible) .drop-zone {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Optional extras fold away. */
+.form-more {
+  margin: 0 0 18px;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+}
+.form-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.form-more > summary::-webkit-details-marker { display: none; }
+.form-more > summary::before {
+  content: '+';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 1;
+}
+.form-more[open] > summary::before { content: '−'; }
+.form-more-body { padding: 4px 0 2px; }
+
 .form-field .consent-label {
   display: flex;
   align-items: center;
   gap: 8px;
   text-transform: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 400;
 }
-.compare-rules { margin: 4px 0 0; font-size: 0.9rem; }
-.idea-title { display: block; margin-top: 6px; }
 
 /* Cart drawer */
 .cart-head { border-bottom: 1px solid var(--border); padding-bottom: 10px; }
