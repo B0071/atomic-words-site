@@ -48,7 +48,7 @@ export const pricingTiers = [
     features: [
       "Beta imkoniyatlarga ommaviy chiqishdan 2–4 hafta oldin kirish",
       "Cheksiz soʻz oilalari, Atomic Essays tekshiruvlari va Atomic Drills",
-      "Reja boʻyicha ovoz berish + asoschilar bilan yopiq Discord kanali",
+      "Asoschilar bilan yopiq Discord kanali",
       "Ismingiz “Founding Believers” devorida (xohishga koʻra)",
       "Har chorakda Believer merch toʻplami",
       "Ustuvor yordam va umrbod erta obunachi narxi"

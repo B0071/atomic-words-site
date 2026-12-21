@@ -341,7 +341,7 @@ export default {
       ],
       [
         'Believer ($10/oy yoki $96/yil):',
-        'Proʼdagi hamma narsa + beta imkoniyatlarga erta kirish, cheksiz soʻz oilalari/insholar/mashqlar, reja boʻyicha ovoz berish, asoschilar bilan Discord, har chorakda merch toʻplami, narxni muzlatish.',
+        'Proʼdagi hamma narsa + beta imkoniyatlarga erta kirish, cheksiz soʻz oilalari/insholar/mashqlar, asoschilar bilan Discord, har chorakda merch toʻplami, narxni muzlatish.',
       ],
     ],
     terms: 'Istalgan vaqtda bekor qilish · 7 kunlik Pro sinov · 30 kun ichida pulni qaytarish',

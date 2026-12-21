@@ -12,5 +12,5 @@ export const faqs = [
   { q: "How does cancellation work?", a: "Cancel anytime in one click before your next billing cycle; no lock-in contracts." },
   { q: "What is the refund policy?", a: "Includes a 7-day Pro trial and a 30-day refund window on paid plans." },
   { q: "How is my privacy handled?", a: "Imported files are used strictly to convert your vocabulary list and removed afterward." },
-  { q: "What is the difference between Free, Pro, and Believer?", a: "Free ($0, ad-free) caps at 50 active bricks and 2 X-rays; Pro ($5/mo or $48/yr) unlocks unlimited bricks, all 6 X-rays, and export; Believer ($10/mo or $96/yr) adds early beta access, unlimited extras, roadmap voting, and quarterly merch." }
+  { q: "What is the difference between Free, Pro, and Believer?", a: "Free ($0, ad-free) caps at 50 active bricks and 2 X-rays; Pro ($5/mo or $48/yr) unlocks unlimited bricks, all 6 X-rays, and export; Believer ($10/mo or $96/yr) adds early beta access, unlimited extras, a founder Discord, and quarterly merch." }
 ]
