@@ -1,0 +1,59 @@
+/* =========================================================================
+   11. LAYOUT & SPACING UTILITIES
+   Small helpers that replace the inline style="" attributes the prototype
+   used. Loaded last so they win over component classes of equal weight.
+   ========================================================================= */
+.row { display: flex; align-items: center; gap: 8px; }
+.row-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.row-between.wrap { flex-wrap: wrap; }
+.row-top { align-items: flex-start; }
+.gap-6 { gap: 6px; }
+.gap-10 { gap: 10px; }
+.gap-12 { gap: 12px; }
+.gap-14 { gap: 14px; }
+
+.stack-8 { display: grid; gap: 8px; }
+.stack-10 { display: grid; gap: 10px; }
+
+.m-0 { margin: 0; }
+.mb-0 { margin-bottom: 0; }
+.mt-2 { margin-top: 2px; }
+.mt-4 { margin-top: 4px; }
+.mt-6 { margin-top: 6px; }
+.mt-8 { margin-top: 8px; }
+.mt-10 { margin-top: 10px; }
+.mt-12 { margin-top: 12px; }
+.mt-14 { margin-top: 14px; }
+.mt-16 { margin-top: 16px; }
+.mt-18 { margin-top: 18px; }
+.mt-20 { margin-top: 20px; }
+.mt-22 { margin-top: 22px; }
+.mt-24 { margin-top: 24px; }
+.mt-26 { margin-top: 26px; }
+
+.fw-400 { font-weight: 400; }
+.fw-600 { font-weight: 600; }
+.fw-700 { font-weight: 700; }
+.font-mono { font-family: var(--font-mono); }
+.text-sm { font-size: 0.9rem; }
+.w-full { width: 100%; }
+.nowrap { white-space: nowrap; }
+.shrink-0 { flex-shrink: 0; }
+
+/* Bulleted list used inside cards */
+.card-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+/* Inputs that live outside a .form-field */
+.input-inline {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-paper);
+  color: var(--ink);
+}

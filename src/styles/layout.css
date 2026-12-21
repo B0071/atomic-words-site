@@ -1,0 +1,165 @@
+/* =========================================================================
+   04. LAYOUT CONTAINERS, ACT EYEBROWS & TYPOGRAPHY
+   ========================================================================= */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 768px) {
+  html[data-preview="desktop"] .container {
+    padding: 0 28px;
+  }
+}
+
+.section-block {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-inverted {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-inverted .eyebrow-tag {
+  border-color: var(--inv-fg);
+  color: var(--inv-fg);
+  background: transparent;
+}
+
+.section-inverted .mono-label,
+.section-inverted .muted-copy {
+  color: var(--inv-muted);
+}
+
+.section-inverted .card-box {
+  background: var(--bg-paper);
+  color: var(--ink);
+  border-color: var(--inv-fg);
+  box-shadow: 4px 4px 0px rgba(255, 255, 255, 0.28);
+}
+
+html[data-theme="dark"] .section-inverted .card-box {
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.45);
+}
+
+.eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.eyebrow-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+.section-inverted h1,
+.section-inverted h2,
+.section-inverted h3,
+.section-inverted h4 {
+  color: var(--inv-fg);
+}
+
+.section-inverted .card-box h1,
+.section-inverted .card-box h2,
+.section-inverted .card-box h3,
+.section-inverted .card-box h4 {
+  color: var(--ink-strong);
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 800;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.lead-copy {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 68ch;
+  margin: 12px 0 0;
+}
+
+.muted-copy {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.key-u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.card-box {
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
+  padding: 20px;
+}
+
+.card-flat {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s var(--ease-studio), transform 0.45s var(--ease-studio);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

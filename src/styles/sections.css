@@ -1,0 +1,170 @@
+/* =========================================================================
+   10b. ONE-OFF COMPONENT STYLES (formerly inline style="" attributes)
+   ========================================================================= */
+
+/* Footer */
+.site-footer { padding: 36px 0 88px; }
+.footer-note { line-height: 1.6; }
+.footer-bar {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.footer-lang {
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.sticky-cta-label { color: var(--ink-strong); font-weight: 700; }
+
+/* Hero specimen card */
+.brick-stage-label { color: inherit; opacity: 0.8; }
+.brick-stage-word { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
+.brick-stage-example { font-size: 0.9rem; margin-top: 4px; opacity: 0.9; }
+
+/* Try-one-brick demo */
+.demo-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 12px;
+}
+.demo-word { font-size: 1.5rem; }
+.demo-prompt { margin: 6px 0 12px; font-weight: 600; }
+.demo-feedback {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Collocation lab */
+.lab-target { margin: 6px 0 0; font-size: 0.92rem; }
+
+/* Personas */
+.persona-tab-name { display: block; font-size: 0.95rem; }
+.persona-tab-role { font-size: 12px; }
+.persona-tab-tag { display: block; }
+.persona-kicker { margin-bottom: 6px; }
+.persona-name { font-size: 1.35rem; }
+.persona-quote {
+  margin: 16px 0 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--border);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+.persona-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+.stay-put-verdict { margin-top: 16px; border-style: dashed; }
+
+/* Fit check */
+.word-test-grid { margin-top: 12px; gap: 8px; }
+.word-test-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+  flex: 1;
+}
+.outcome-cta { margin-left: 8px; }
+.quiz-question { font-weight: 700; font-size: 1.05rem; }
+.mono-label.quiz-dot {
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+}
+.mono-label.quiz-dot.done { background: var(--inv-bg); color: var(--inv-fg); }
+
+/* Health X-Ray */
+.xray-inspect-btn { width: 100%; justify-content: space-between; }
+.xray-tip-text { margin: 4px 0 0; font-size: 0.9rem; }
+
+/* Pricing */
+.pricing-features {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.93rem;
+}
+
+/* Testimonials */
+.clip-week1 { margin-top: 8px; font-size: 0.88rem; }
+.clip-week8 { margin-top: 6px; font-size: 0.9rem; font-weight: 600; }
+.t-name { display: block; font-size: 0.92rem; }
+.t-quote { margin: 10px 0 0; font-size: 0.92rem; }
+
+/* Comparison */
+.comp-search-label { display: block; margin-bottom: 6px; }
+.comp-search-input {
+  width: 100%;
+  max-width: 440px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-paper);
+  color: var(--ink);
+}
+
+/* Switching */
+.guide-steps { margin: 6px 0 0; font-size: 0.9rem; }
+
+/* Merch teaser */
+.step-icon-box.merch-icon { margin-bottom: 0; flex-shrink: 0; }
+
+/* FAQ */
+.faq-answer { margin: 10px 0 0; }
+
+/* Final CTA */
+.persona-portrait-frame.founder-portrait { width: 56px; height: 56px; }
+
+/* Talk to us */
+.import-scope {
+  border: 1px solid var(--border-soft);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+.import-scope-option { margin-right: 16px; }
+.form-field .consent-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: none;
+  font-weight: 400;
+}
+.compare-rules { margin: 4px 0 0; font-size: 0.9rem; }
+.idea-title { display: block; margin-top: 6px; }
+
+/* Cart drawer */
+.cart-head { border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.cart-item { margin-bottom: 8px; }
+.cart-foot { border-top: 1px solid var(--border); padding-top: 12px; }
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}

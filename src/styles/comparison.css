@@ -1,0 +1,44 @@
+/* Comparison & tables */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table.mono-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+table.mono-table th,
+table.mono-table td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.mono-table th {
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.mobile-stack-cards {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .desktop-table-wrap { display: none; }
+  .mobile-stack-cards { display: grid; gap: 12px; }
+}
+
+html[data-preview="mobile"] .desktop-table-wrap {
+  display: none !important;
+}
+
+html[data-preview="mobile"] .mobile-stack-cards {
+  display: grid !important;
+  gap: 12px;
+}

@@ -1,0 +1,110 @@
+/* Additive styles for Collocation Lab & accessible tooltips (both @media and html[data-preview]) */
+.aw-lab-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+@media (min-width: 768px) {
+  html[data-preview="desktop"] .aw-lab-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+html[data-preview="mobile"] .aw-lab-grid {
+  grid-template-columns: 1fr;
+}
+
+.aw-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.aw-chip {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition: transform 0.14s var(--ease-studio), background-color 0.14s var(--ease-studio), color 0.14s var(--ease-studio);
+}
+
+.aw-chip:hover {
+  transform: translateY(-1px);
+  background: var(--bg-surface);
+}
+
+.aw-chip[aria-pressed="true"] {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.aw-hatch-box {
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    var(--border-soft) 8px,
+    var(--border-soft) 9px
+  );
+  padding: 14px;
+  border-radius: var(--radius);
+  margin-top: 12px;
+}
+
+.aw-hatch-inner {
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+  padding: 12px;
+}
+
+.aw-tip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aw-tip-btn {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--bg-surface);
+  color: var(--ink);
+}
+
+.aw-tip-btn[aria-expanded="true"] {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-style: solid;
+}
+
+.aw-tip-popover {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-hard-sm);
+  font-size: 0.92rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-chip {
+    transition: none;
+  }
+}
