@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import BrickLogo from '../components/BrickLogo'
 import LanguageSwitch from './LanguageSwitch'
+import ThemeSwitch from './ThemeSwitch'
 import { useT } from '../i18n/useI18n'
 import { botLinkProps } from '../links'
 
@@ -45,7 +46,7 @@ const DRAWER_LINKS_AFTER_SHOP = [
   ['#final-cta', 'startFree'],
 ]
 
-export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
+export default function SiteNav({ theme, onThemeChange, onOpenShop }) {
   const t = useT().nav
   const [moreOpen, setMoreOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -112,22 +113,7 @@ export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
         </nav>
 
         <div className="nav-controls">
-          {/* On/off switch: on = dark mode. */}
-          <button
-            type="button"
-            role="switch"
-            className="theme-switch"
-            aria-checked={theme === 'dark'}
-            aria-label={t.darkMode}
-            onClick={onToggleTheme}
-          >
-            <span className="theme-switch-label" aria-hidden="true">
-              {t.dark}
-            </span>
-            <span className="theme-switch-track" aria-hidden="true">
-              <span className="theme-switch-knob" />
-            </span>
-          </button>
+          <ThemeSwitch theme={theme} onChange={onThemeChange} />
           <LanguageSwitch />
           <button
             type="button"
@@ -137,7 +123,9 @@ export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
             aria-label={t.openMenu}
             onClick={() => setDrawerOpen((open) => !open)}
           >
-            ☰
+            <span className="hamburger-box" aria-hidden="true">
+              ☰
+            </span>
           </button>
         </div>
       </div>

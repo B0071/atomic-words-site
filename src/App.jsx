@@ -33,7 +33,7 @@ export default function App() {
   const [cart, setCart] = useState([])
   const [believerDiscount, setBelieverDiscount] = useState(false)
 
-  // The stylesheet keys dark mode off the data-theme attribute on <html>.
+  // The stylesheet keys dark and reader modes off the data-theme attribute on <html>.
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
@@ -59,7 +59,7 @@ export default function App() {
 
       <SiteNav
         theme={theme}
-        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+        onThemeChange={setTheme}
         onOpenShop={openShop}
       />
 

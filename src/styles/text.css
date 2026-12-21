@@ -1,0 +1,69 @@
+/* =========================================================================
+   TEXT HIERARCHY
+   Three levels of ink, by how much the reader needs it:
+   1. Strong  (--fg): headings, key numbers, buttons, bold words.
+   2. Body    (--fg at 72%): paragraphs and list items.
+   3. Muted   (--ink-muted / --inv-muted): labels, captions, small notes.
+   --fg is the full-strength text colour of the surface the text sits on,
+   so body text greys correctly on light, dark and inverted blocks alike.
+   ========================================================================= */
+:root {
+  --fg: var(--ink);
+}
+
+.section-inverted,
+.pricing-card.believer-card,
+.single-brick-stage {
+  --fg: var(--inv-fg);
+}
+
+.section-inverted .card-box {
+  --fg: var(--ink);
+}
+
+html[data-theme="dark"] .fit-check-section,
+html[data-theme="dark"] .fit-check-section .card-box {
+  --fg: #0b0b0b;
+}
+
+p,
+li,
+dd,
+blockquote,
+figcaption,
+td {
+  color: color-mix(in srgb, var(--fg) 72%, transparent);
+}
+
+p strong,
+li strong,
+p b,
+li b,
+blockquote strong,
+td strong {
+  color: var(--fg);
+}
+
+/* Muted text must follow the surface too. */
+.section-inverted .card-box .mono-label,
+.section-inverted .card-box .muted-copy {
+  color: var(--ink-muted);
+}
+
+.pricing-card.believer-card .mono-label,
+.pricing-card.believer-card .muted-copy,
+.persona-tab-btn[aria-selected="true"] .mono-label {
+  color: var(--inv-muted);
+}
+
+.pricing-card.believer-card .eyebrow-tag {
+  background: transparent;
+  border-color: var(--inv-fg);
+  color: var(--inv-fg);
+}
+
+/* The fit-check block stays light in dark mode, so it keeps light-mode greys. */
+html[data-theme="dark"] .fit-check-section .card-box .mono-label:not(.done),
+html[data-theme="dark"] .fit-check-section .card-box .muted-copy {
+  color: #6e6e6e;
+}
