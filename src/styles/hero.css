@@ -9,7 +9,7 @@
 }
 
 @media (min-width: 900px) {
-  html[data-preview="desktop"] .hero-grid {
+  .hero-grid {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     gap: 36px;
   }
@@ -33,7 +33,7 @@
 }
 
 @media (min-width: 640px) {
-  html[data-preview="desktop"] .stat-strip {
+  .stat-strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -51,11 +51,11 @@
 }
 
 @media (min-width: 640px) {
-  html[data-preview="desktop"] .stat-cell {
+  .stat-cell {
     border-bottom: 0;
     border-right: 1px solid var(--border-soft);
   }
-  html[data-preview="desktop"] .stat-cell:last-child {
+  .stat-cell:last-child {
     border-right: 0;
   }
 }

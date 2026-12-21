@@ -41,7 +41,7 @@ const DRAWER_LINKS_AFTER_SHOP = [
   ['#final-cta', 'Start Free →'],
 ]
 
-export default function SiteNav({ theme, onToggleTheme, preview, onPreviewChange, onOpenShop }) {
+export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
   const [moreOpen, setMoreOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
 
@@ -107,24 +107,6 @@ export default function SiteNav({ theme, onToggleTheme, preview, onPreviewChange
         </nav>
 
         <div className="nav-controls">
-          <button
-            type="button"
-            className="btn-pill nav-preview-btn"
-            aria-pressed={preview === 'desktop'}
-            title="Desktop preview"
-            onClick={() => onPreviewChange('desktop')}
-          >
-            Desktop
-          </button>
-          <button
-            type="button"
-            className="btn-pill nav-preview-btn"
-            aria-pressed={preview === 'mobile'}
-            title="390px Mobile preview"
-            onClick={() => onPreviewChange('mobile')}
-          >
-            390px
-          </button>
           <button
             type="button"
             className="btn-pill"

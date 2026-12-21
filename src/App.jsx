@@ -27,20 +27,16 @@ import CartDrawer from './shop/CartDrawer'
 
 export default function App() {
   const [theme, setTheme] = useState('light')
-  const [preview, setPreview] = useState('desktop')
   const [talkTab, setTalkTab] = useState('import')
   const [shopOpen, setShopOpen] = useState(false)
   const [cartOpen, setCartOpen] = useState(false)
   const [cart, setCart] = useState([])
   const [believerDiscount, setBelieverDiscount] = useState(false)
 
-  // The stylesheet keys theme and the 390px preview off attributes on <html>.
+  // The stylesheet keys dark mode off the data-theme attribute on <html>.
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
-  useEffect(() => {
-    document.documentElement.dataset.preview = preview
-  }, [preview])
 
   const openTalkTab = useCallback((tab) => {
     setTalkTab(tab)
@@ -61,62 +57,56 @@ export default function App() {
     <>
       <ScrollProgress />
 
-      <div className="viewport-outer">
-        <div className="viewport-frame">
-          <SiteNav
-            theme={theme}
-            onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-            preview={preview}
-            onPreviewChange={setPreview}
-            onOpenShop={openShop}
-          />
+      <SiteNav
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+        onOpenShop={openShop}
+      />
 
-          {/* The landing page stays mounted while the shop is open, so
-              quiz answers, form input and so on survive a visit to the shop. */}
-          <main id="landingView" hidden={shopOpen}>
-            <Hero />
-            <HowItWorks />
-            <BrickDemo />
-            <ForgettingCurve />
-            <SpokenGap />
-            <WhyABrick />
-            <CollocationLab />
-            <Personas />
-            <FitCheck />
-            <HealthXray />
-            <Pricing />
-            <Testimonials />
-            <Comparison onRequestComparison={() => openTalkTab('compare')} />
-            <Switching onRequestImport={() => openTalkTab('import')} />
-            <EssaysDrills />
-            <MerchTeaser onOpenShop={openShop} />
-            <TalkToUs tab={talkTab} onTabChange={setTalkTab} preview={preview} />
-            <Faq />
-            <FinalCta />
-          </main>
+      {/* The landing page stays mounted while the shop is open, so
+          quiz answers, form input and so on survive a visit to the shop. */}
+      <main id="landingView" hidden={shopOpen}>
+        <Hero />
+        <HowItWorks />
+        <BrickDemo />
+        <ForgettingCurve />
+        <SpokenGap />
+        <WhyABrick />
+        <CollocationLab />
+        <Personas />
+        <FitCheck />
+        <HealthXray />
+        <Pricing />
+        <Testimonials />
+        <Comparison onRequestComparison={() => openTalkTab('compare')} />
+        <Switching onRequestImport={() => openTalkTab('import')} />
+        <EssaysDrills />
+        <MerchTeaser onOpenShop={openShop} />
+        <TalkToUs tab={talkTab} onTabChange={setTalkTab} />
+        <Faq />
+        <FinalCta />
+      </main>
 
-          <ShopView
-            hidden={!shopOpen}
-            discount={believerDiscount}
-            onToggleDiscount={() => setBelieverDiscount((d) => !d)}
-            cartCount={cart.length}
-            onOpenCart={() => setCartOpen(true)}
-            onAdd={addToCart}
-            onBack={() => setShopOpen(false)}
-          />
+      <ShopView
+        hidden={!shopOpen}
+        discount={believerDiscount}
+        onToggleDiscount={() => setBelieverDiscount((d) => !d)}
+        cartCount={cart.length}
+        onOpenCart={() => setCartOpen(true)}
+        onAdd={addToCart}
+        onBack={() => setShopOpen(false)}
+      />
 
-          <CartDrawer
-            open={cartOpen}
-            items={cart}
-            discount={believerDiscount}
-            onClose={() => setCartOpen(false)}
-            onRemove={(idx) => setCart((prev) => prev.filter((_, i) => i !== idx))}
-          />
+      <CartDrawer
+        open={cartOpen}
+        items={cart}
+        discount={believerDiscount}
+        onClose={() => setCartOpen(false)}
+        onRemove={(idx) => setCart((prev) => prev.filter((_, i) => i !== idx))}
+      />
 
-          <Footer />
-          <StickyMobileCta />
-        </div>
-      </div>
+      <Footer />
+      <StickyMobileCta />
     </>
   )
 }

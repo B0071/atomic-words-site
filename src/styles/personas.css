@@ -9,7 +9,7 @@
 }
 
 @media (min-width: 860px) {
-  html[data-preview="desktop"] .persona-layout {
+  .persona-layout {
     grid-template-columns: 320px minmax(0, 1fr);
     gap: 24px;
   }
@@ -25,7 +25,7 @@
 }
 
 @media (min-width: 860px) {
-  html[data-preview="desktop"] .persona-tablist {
+  .persona-tablist {
     flex-direction: column;
     overflow-x: visible;
     padding-bottom: 0;
@@ -48,7 +48,7 @@
 }
 
 @media (min-width: 860px) {
-  html[data-preview="desktop"] .persona-tab-btn {
+  .persona-tab-btn {
     width: 100%;
   }
 }
@@ -80,7 +80,7 @@
 }
 
 @media (min-width: 860px) {
-  html[data-preview="desktop"] .persona-role-meta {
+  .persona-role-meta {
     display: block;
   }
 }
@@ -122,7 +122,7 @@ html[data-theme="dark"] .portrait-halftone {
 }
 
 @media (min-width: 640px) {
-  html[data-preview="desktop"] .metrics-4 {
+  .metrics-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -7,7 +7,7 @@ export const faqs = [
   { q: "How does the scheduling algorithm work?", a: "It schedules reviews around the 80–85% recall sweet spot and smooths upcoming due counts so your daily session stays calm." },
   { q: "Can I import from Anki or Quizlet?", a: "Yes. Free supports concierge import up to 50 words; Pro adds self-serve CSV and unlimited concierge imports." },
   { q: "Does it have offline mode?", a: "Offline mode is on the Idea Board as Planned; active reviews require a connection in this vision mockup." },
-  { q: "Which platforms are supported?", a: "Responsive web for desktop and mobile browsers, with a 390px mobile preview built right into this mockup." },
+  { q: "Which platforms are supported?", a: "Responsive web for desktop and mobile browsers." },
   { q: "Can I export my data?", a: "Yes—Pro and Believer include CSV and deck export so your words stay yours." },
   { q: "How does cancellation work?", a: "Cancel anytime in one click before your next billing cycle; no lock-in contracts." },
   { q: "What is the refund policy?", a: "Includes a 7-day Pro trial and a 30-day refund window on paid plans." },

@@ -17,7 +17,7 @@ const TALK_TABS = [
 const VOTE_BUDGET = 3
 const VOTES_ALREADY_USED = 1 // sample state: this visitor has spent one vote
 
-export default function TalkToUs({ tab, onTabChange, preview }) {
+export default function TalkToUs({ tab, onTabChange }) {
   const [ideas, setIdeas] = useState(initialIdeas)
   const [votesUsed, setVotesUsed] = useState(VOTES_ALREADY_USED)
   const [sort, setSort] = useState('top')
@@ -70,7 +70,7 @@ export default function TalkToUs({ tab, onTabChange, preview }) {
         {tab === 'import' && <ImportForm />}
         {tab === 'idea' && <IdeaForm onAddIdea={addIdea} />}
         {tab === 'compare' && <CompareRequestForm tracker={tracker} onAddRequest={addComparisonRequest} />}
-        {tab === 'broken' && <BrokenForm preview={preview} />}
+        {tab === 'broken' && <BrokenForm />}
       </div>
 
       <IdeaBoard

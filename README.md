@@ -20,7 +20,7 @@ npm run deploy     # build and publish dist/ to GitHub Pages
 
 ```
 src/
-  App.jsx            page shell: theme, 390px preview, shop/cart state, section order
+  App.jsx            page shell: theme, shop/cart state, section order
   data/              all copy-heavy content: personas, pricing, testimonials, FAQs, comparisons…
   sections/          one component per page section (Hero, Personas, Pricing, …)
     talk/            the four "Talk to us" forms and the Idea Board
@@ -34,7 +34,7 @@ src/
 - **To change text, prices or people**, edit the files in `src/data/`. Section components only lay them out.
 - **To change the look**, start with `src/styles/tokens.css` (colours, fonts, shadows). Dark mode overrides
   live in the same file.
-- Theme and the 390px preview are driven by `data-theme` and `data-preview` attributes on `<html>`.
+- Dark mode is driven by the `data-theme` attribute on `<html>`.
 
 ## What is still mock
 
