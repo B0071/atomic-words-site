@@ -3,34 +3,34 @@ import Section from '../components/Section'
 import SectionHeader from '../components/SectionHeader'
 import Portrait from '../components/Portrait'
 import { useCountUp } from '../hooks/useCountUp'
-import { personas } from '../data/personas'
+import { fill } from '../i18n/format'
+import { useContent, useT } from '../i18n/useI18n'
 
 function StayPutVerdict() {
+  const t = useT().personas
   const [bookmarked, setBookmarked] = useState(false)
   return (
     <div className="card-flat stay-put-verdict">
-      <span className="mono-label">VERDICT</span>
-      <h3 className="mt-4">Keep your method. Seriously.</h3>
-      <p className="muted-copy mt-6">
-        Switching has a cost, and you’d be paying it for nothing. With ~90% retention and daily spoken use already
-        working, keep your current routine.
-      </p>
+      <span className="mono-label">{t.verdict}</span>
+      <h3 className="mt-4">{t.verdictTitle}</h3>
+      <p className="muted-copy mt-6">{t.verdictBody}</p>
       <div className="row-wrap gap-10 mt-12">
         <a href="#tenWordTestBox" className="btn-solid">
-          Take the 10-word test
+          {t.takeTest}
         </a>
         <button type="button" className="btn-outline" onClick={() => setBookmarked(true)}>
-          Bookmark us for later
+          {t.bookmark}
         </button>
       </div>
       <div aria-live="polite" className="mono-label mt-8">
-        {bookmarked && 'Saved to your mental bookmark—come back whenever your workflow changes.'}
+        {bookmarked && t.bookmarked}
       </div>
     </div>
   )
 }
 
 function BeforeAfter({ persona, mode, onModeChange }) {
+  const t = useT().personas
   const isAfter = mode === 'after'
   const m = isAfter ? persona.after : persona.before
   const progress = useCountUp(`${persona.id}-${mode}`, isAfter)
@@ -38,28 +38,28 @@ function BeforeAfter({ persona, mode, onModeChange }) {
 
   const metrics = isAfter
     ? [
-        ['BRICKS LAID', count(m.laid)],
-        ['MATURE (>21D)', count(m.mature)],
-        ['RECALL', `${count(m.recall)}%`],
-        ['DAILY TIME', `${count(m.timeMin)}m/d`],
+        [t.laid, count(m.laid)],
+        [t.mature, count(m.mature)],
+        [t.recall, `${count(m.recall)}%`],
+        [t.dailyTime, fill(t.minPerDay, { n: count(m.timeMin) })],
       ]
     : [
-        ['WORDS SAVED', m.saved],
-        ['WORDS USED', m.used],
-        ['RECALL', `${m.recall}%`],
-        ['DAILY TIME', `${m.timeMin}m/d`],
+        [t.saved, m.saved],
+        [t.used, m.used],
+        [t.recall, `${m.recall}%`],
+        [t.dailyTime, fill(t.minPerDay, { n: m.timeMin })],
       ]
 
   return (
     <div className="mt-16">
       <div className="row-between wrap">
-        <span className="mono-label">BEFORE VS AFTER (90 DAYS)</span>
-        <div role="group" aria-label="Before or After 90 days toggle" className="row gap-6">
+        <span className="mono-label">{t.beforeAfter}</span>
+        <div role="group" aria-label={t.toggleLabel} className="row gap-6">
           <button type="button" className={`btn-pill${!isAfter ? ' active' : ''}`} onClick={() => onModeChange('before')}>
-            Before
+            {t.before}
           </button>
           <button type="button" className={`btn-pill${isAfter ? ' active' : ''}`} onClick={() => onModeChange('after')}>
-            After (90d)
+            {t.after}
           </button>
         </div>
       </div>
@@ -73,27 +73,28 @@ function BeforeAfter({ persona, mode, onModeChange }) {
         ))}
       </div>
 
-      <p className="mt-12 fw-700">Result: "{persona.result}"</p>
+      <p className="mt-12 fw-700">{fill(t.result, persona)}</p>
     </div>
   )
 }
 
 function PersonaPanel({ persona, mode, onModeChange }) {
+  const t = useT().personas
   return (
     <div className="card-box persona-panel" role="tabpanel" aria-labelledby={`tab-${persona.id}`}>
       <div className="row gap-14">
         <div className="persona-portrait-frame">
-          <Portrait id={persona.id} />
+          <Portrait id={persona.id} label={fill(t.portrait, persona)} />
         </div>
         <div>
-          <span className="eyebrow-tag persona-kicker">Composite persona</span>
+          <span className="eyebrow-tag persona-kicker">{t.kicker}</span>
           <h3 className="persona-name">
             {persona.name}, {persona.age}
           </h3>
           <div className="muted-copy">{persona.role}</div>
           <div className="row-wrap mt-6">
             <span className="eyebrow-tag">{persona.level}</span>
-            <span className="eyebrow-tag">Plan: {persona.plan}</span>
+            <span className="eyebrow-tag">{fill(t.plan, persona)}</span>
           </div>
         </div>
       </div>
@@ -101,7 +102,7 @@ function PersonaPanel({ persona, mode, onModeChange }) {
       <blockquote className="persona-quote">"{persona.quote}"</blockquote>
 
       <div className="mt-16">
-        <span className="mono-label">THEIR PROBLEM</span>
+        <span className="mono-label">{t.problem}</span>
         <ul className="persona-list">
           {persona.problems.map((problem) => (
             <li key={problem}>{problem}</li>
@@ -110,7 +111,7 @@ function PersonaPanel({ persona, mode, onModeChange }) {
       </div>
 
       <div className="mt-16">
-        <span className="mono-label">HOW ATOMIC WORDS HELPS</span>
+        <span className="mono-label">{t.helps}</span>
         <ul className="persona-list gap-6">
           {persona.helps.map((h) => (
             <li key={h.feature}>
@@ -127,15 +128,15 @@ function PersonaPanel({ persona, mode, onModeChange }) {
       )}
 
       <p className="muted-copy mt-14">
-        <strong>Not ideal if…</strong> {persona.notIdealIf}
+        <strong>{t.notIdeal}</strong> {persona.notIdealIf}
       </p>
 
       <div className="row-wrap gap-10 mt-16">
         <a href="#pricing" className="btn-solid">
-          Start free
+          {t.startFree}
         </a>
         <a href="#pricing" className="btn-outline">
-          See Pro features
+          {t.seePro}
         </a>
       </div>
     </div>
@@ -143,6 +144,8 @@ function PersonaPanel({ persona, mode, onModeChange }) {
 }
 
 export default function Personas() {
+  const t = useT().personas
+  const { personas } = useContent()
   const [personaId, setPersonaId] = useState(personas[0].id)
   const [mode, setMode] = useState('after')
   const tabRefs = useRef({})
@@ -173,12 +176,12 @@ export default function Personas() {
 
   return (
     <Section id="personas">
-      <SectionHeader eyebrow="ACT // IS IT FOR YOU?" label="7 COMPOSITE LEARNERS" title="Which of these sounds like you?">
-        Composite personas. Illustrative 90-day outcomes.
+      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title}>
+        {t.lead}
       </SectionHeader>
 
       <div className="persona-layout mt-22">
-        <div className="persona-tablist" role="tablist" aria-label="Composite learner personas">
+        <div className="persona-tablist" role="tablist" aria-label={t.tabsLabel}>
           {personas.map((p, idx) => {
             const selected = p.id === persona.id
             return (
@@ -202,7 +205,7 @@ export default function Personas() {
                 <span>
                   <strong className="persona-tab-name">{p.name}</strong>
                   <span className="persona-role-meta mono-label persona-tab-role">{p.role}</span>
-                  <span className="persona-tag-line persona-tab-tag">{p.stayPut ? 'STAY PUT' : p.tag}</span>
+                  <span className="persona-tag-line persona-tab-tag">{p.stayPut ? t.stayPut : p.tag}</span>
                 </span>
               </button>
             )

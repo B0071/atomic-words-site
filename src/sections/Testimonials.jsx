@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import Section from '../components/Section'
-import { audioClips, testimonials } from '../data/testimonials'
+import { useContent, useT } from '../i18n/useI18n'
 
 function AudioClipCard({ clip }) {
+  const t = useT().proof
   const [playing, setPlaying] = useState(false)
   return (
     <div className="card-box">
@@ -12,9 +13,9 @@ function AudioClipCard({ clip }) {
       <p className="clip-week8">{clip.week8}</p>
       <div className="row gap-10 mt-10">
         <button type="button" className="btn-outline" onClick={() => setPlaying(true)}>
-          ▶ Play (Mock)
+          {t.play}
         </button>
-        <span className="mono-label clip-status">{playing ? 'Playing mock waveform (0:14)…' : 'Week 1 → Week 8'}</span>
+        <span className="mono-label clip-status">{playing ? t.playing : t.weeks}</span>
       </div>
     </div>
   )
@@ -51,10 +52,6 @@ function TestimonialCard({ t }) {
   )
 }
 
-const half = Math.ceil(testimonials.length / 2)
-const ROW_ONE = testimonials.slice(0, half)
-const ROW_TWO = testimonials.slice(half)
-
 // Each marquee row repeats its cards once so the loop is seamless.
 function MarqueeRow({ items, reverse = false }) {
   return (
@@ -67,13 +64,17 @@ function MarqueeRow({ items, reverse = false }) {
 }
 
 export default function Testimonials() {
+  const t = useT().proof
+  const { audioClips, testimonials } = useContent()
+  const half = Math.ceil(testimonials.length / 2)
+
   return (
     <Section id="testimonials">
       <div className="eyebrow-row">
-        <span className="eyebrow-tag">■ ACT // PROOF</span>
-        <span className="mono-label">SAMPLE LEARNER STORIES</span>
+        <span className="eyebrow-tag">■ {t.eyebrow}</span>
+        <span className="mono-label">{t.label}</span>
       </div>
-      <h2>4.8 average · 12,400+ learners · 78% still active after 60 days</h2>
+      <h2>{t.title}</h2>
 
       <div className="grid-3 mt-20">
         {audioClips.map((clip) => (
@@ -82,15 +83,15 @@ export default function Testimonials() {
       </div>
 
       <div className="marquee-wrapper mt-24">
-        <MarqueeRow items={ROW_ONE} />
+        <MarqueeRow items={testimonials.slice(0, half)} />
       </div>
       <div className="marquee-wrapper mt-14">
-        <MarqueeRow items={ROW_TWO} reverse />
+        <MarqueeRow items={testimonials.slice(half)} reverse />
       </div>
 
       <div className="mobile-t-carousel mt-20">
-        {testimonials.map((t) => (
-          <TestimonialCard key={t.name} t={t} />
+        {testimonials.map((item) => (
+          <TestimonialCard key={item.name} t={item} />
         ))}
       </div>
       <div className="carousel-dots" aria-hidden="true" />

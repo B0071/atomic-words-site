@@ -1,9 +1,13 @@
 import { useState } from 'react'
 import Section from '../components/Section'
 import SectionHeader from '../components/SectionHeader'
-import { brickDemoWords } from '../data/brickDemo'
+import Rich from '../components/Rich'
+import { fill } from '../i18n/format'
+import { useContent, useT } from '../i18n/useI18n'
 
 export default function BrickDemo() {
+  const t = useT().demo
+  const { brickDemoWords } = useContent()
   const [index, setIndex] = useState(0)
   const [feedback, setFeedback] = useState('')
   const current = brickDemoWords[index]
@@ -16,20 +20,19 @@ export default function BrickDemo() {
   const answer = (option) => {
     setFeedback(
       option === current.answer
-        ? `✓ Cemented: "${current.collocation}" recalled on cue.`
-        : `Not quite — "${current.answer}" fits "${current.collocation}" best. Try again.`,
+        ? fill(t.correct, current)
+        : fill(t.wrong, current),
     )
   }
 
   return (
     <Section id="product-demo">
-      <SectionHeader eyebrow="ACT III // TRY ONE BRICK" label="NO SIGNUP REQUIRED" title="Test a single brick right now.">
-        Pick a word, check its <span className="key-u">collocation and pronunciation</span>, and test active recall
-        in one tap.
+      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title}>
+        <Rich text={t.lead} />
       </SectionHeader>
 
       <div className="card-box mt-20">
-        <div className="pill-row" role="tablist" aria-label="Sample brick words">
+        <div className="pill-row" role="tablist" aria-label={t.wordsLabel}>
           {brickDemoWords.map((item, idx) => (
             <button
               key={item.word}
@@ -56,7 +59,7 @@ export default function BrickDemo() {
               <p className="mt-6 mb-0">{current.meaning}</p>
             </div>
             <div className="card-flat">
-              <span className="mono-label">COLLOCATION</span>
+              <span className="mono-label">{t.collocation}</span>
               <div className="fw-700 mt-2">{current.collocation}</div>
             </div>
           </div>
@@ -64,7 +67,7 @@ export default function BrickDemo() {
             <em>"{current.example}"</em>
           </p>
           <div className="card-flat mt-14">
-            <span className="mono-label">RECALL PROMPT</span>
+            <span className="mono-label">{t.prompt}</span>
             <p className="demo-prompt">{current.prompt}</p>
             <div className="row-wrap">
               {current.options.map((option) => (

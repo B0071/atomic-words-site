@@ -23,6 +23,15 @@
   align-items: center;
 }
 
+/* Translated calls to action can be longer than a phone is wide. */
+.hero-actions .btn-solid,
+.hero-actions .btn-outline {
+  white-space: normal;
+  text-align: center;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
 .stat-strip {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

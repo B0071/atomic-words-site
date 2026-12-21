@@ -1,6 +1,7 @@
 import Section from '../components/Section'
 import SectionHeader from '../components/SectionHeader'
-import { merchTeaser } from '../data/merch'
+import Rich from '../components/Rich'
+import { useContent, useT } from '../i18n/useI18n'
 
 function BrickStackIcon() {
   return (
@@ -15,10 +16,12 @@ function BrickStackIcon() {
 }
 
 export default function MerchTeaser({ onOpenShop }) {
+  const t = useT().merch
+  const { merchTeaser } = useContent()
   return (
     <Section id="merch-teaser">
-      <SectionHeader eyebrow="ACT // MERCH" label="BRICK OBJECTS" title="Believers don’t just stack bricks. They wear them.">
-        Included in the Believer plan: <span className="key-u">quarterly merch pack</span>.
+      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title}>
+        <Rich text={t.lead} />
       </SectionHeader>
 
       <div className="grid-2 mt-20">
@@ -39,7 +42,7 @@ export default function MerchTeaser({ onOpenShop }) {
 
       <div className="mt-18">
         <button type="button" className="btn-solid" onClick={onOpenShop}>
-          Visit the Shop →
+          {t.visit}
         </button>
       </div>
     </Section>

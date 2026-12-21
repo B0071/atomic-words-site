@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import Section from '../components/Section'
 import { Face } from '../components/SectionHeader'
+import Rich from '../components/Rich'
 import { specimenWords } from '../data/hero'
+import { useT } from '../i18n/useI18n'
 
 const FADE_START_MS = 120
 const FADE_STEP_MS = 55
 const LIGHT_UP_MS = 820
 
 export default function Hero() {
+  const t = useT().hero
   const [replay, setReplay] = useState(0)
   const [fadedCount, setFadedCount] = useState(0)
   const [lit, setLit] = useState(true)
@@ -31,36 +34,35 @@ export default function Hero() {
   return (
     <Section id="top" reveal={false}>
       <div className="eyebrow-row">
-        <span className="eyebrow-tag">■ ACT I // THE THESIS</span>
-        <span className="mono-label">SPACED ACTIVE RECALL</span>
+        <span className="eyebrow-tag">■ {t.eyebrow}</span>
+        <span className="mono-label">{t.label}</span>
       </div>
 
       <div className="hero-grid">
         <div>
           <h1>
-            You don’t have a memory problem. You have a <span className="key-u">cramming problem</span>.{' '}
-            <Face>•_•</Face>
+            <Rich text={t.title} /> <Face>•_•</Face>
           </h1>
           <p className="lead-copy">
-            Every Sunday you save 30 new C1 words. A week later <span className="key-u">most have faded</span>,
-            and when someone actually speaks to you, you reach for <em>"very good"</em> instead. Saving isn’t
-            learning.
+            <Rich text={t.lead} />
           </p>
 
           <div className="hero-actions">
             <a href="#final-cta" className="btn-solid">
-              Start free: lay your first brick →
+              {t.ctaPrimary}
             </a>
             <a href="#health-xray" className="btn-outline">
-              Inspect Health X-Ray
+              {t.ctaSecondary}
             </a>
           </div>
-          <p className="mono-label mt-8">No card required. Upgrade anytime.</p>
+          <p className="mono-label mt-8">{t.noCard}</p>
 
-          <div className="stat-strip" role="list" aria-label="Core cadence metrics">
-            <div className="stat-cell" role="listitem">1 brick at a time</div>
-            <div className="stat-cell" role="listitem">15 min a day</div>
-            <div className="stat-cell" role="listitem">80–85% target retention</div>
+          <div className="stat-strip" role="list" aria-label={t.statsLabel}>
+            {t.stats.map((stat) => (
+              <div key={stat} className="stat-cell" role="listitem">
+                {stat}
+              </div>
+            ))}
           </div>
         </div>
 
@@ -68,11 +70,11 @@ export default function Hero() {
           <div className="row-between">
             <span className="mono-label">SUNDAY_DUMP_30.DOCX</span>
             <button type="button" className="btn-pill" onClick={handleReplay}>
-              Replay Brick
+              {t.replay}
             </button>
           </div>
 
-          <ul className="specimen-list" aria-label="30 crammed words fading">
+          <ul className="specimen-list" aria-label={t.listLabel}>
             {specimenWords.map((word, idx) => (
               <li key={word} className={`specimen-item${idx < fadedCount ? ' faded-out' : ''}`}>
                 {word}
@@ -81,7 +83,7 @@ export default function Hero() {
           </ul>
 
           <div className={`single-brick-stage${lit ? ' lit' : ''}`}>
-            <div className="mono-label brick-stage-label">1 CEMENTED BRICK // ACTIVE RECALL</div>
+            <div className="mono-label brick-stage-label">{t.brickLabel}</div>
             <div className="brick-stage-word">mitigate</div>
             <div className="brick-stage-example">
               <em>"We need to mitigate the risk before launch."</em>

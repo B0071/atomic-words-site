@@ -1,79 +1,81 @@
 import { useState } from 'react'
 import Section from '../components/Section'
 import { isEmail } from '../hooks/validation'
+import { fill } from '../i18n/format'
+import { useT } from '../i18n/useI18n'
 
 function SignupForm() {
+  const t = useT().final
   const [email, setEmail] = useState('')
   const [word, setWord] = useState('')
-  const [error, setError] = useState('')
-  const [success, setSuccess] = useState('')
+  const [error, setError] = useState(false)
+  const [successFor, setSuccessFor] = useState('')
 
   const handleSubmit = (e) => {
     e.preventDefault()
     const trimmed = email.trim()
     if (!isEmail(trimmed)) {
-      setError('Please enter a valid email address.')
+      setError(true)
       return
     }
-    setError('')
-    setSuccess(`✓ Free starter ready for ${trimmed}. Brick #1 queued.`)
+    setError(false)
+    setSuccessFor(trimmed)
   }
 
   return (
     <form className="mt-12" noValidate onSubmit={handleSubmit}>
       <div className="form-field">
-        <label htmlFor="finalEmailInput">Email address *</label>
+        <label htmlFor="finalEmailInput">{t.email}</label>
         <input
           type="email"
           id="finalEmailInput"
           required
-          placeholder="learner@example.com"
+          placeholder={t.emailPlaceholder}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <span className="field-error">{error}</span>
+        <span className="field-error">{error && t.errEmail}</span>
       </div>
       <div className="form-field">
-        <label htmlFor="finalWordInput">First brick word (optional)</label>
+        <label htmlFor="finalWordInput">{t.word}</label>
         <input
           type="text"
           id="finalWordInput"
-          placeholder="e.g. mitigate"
+          placeholder={t.wordPlaceholder}
           value={word}
           onChange={(e) => setWord(e.target.value)}
         />
       </div>
       <button type="submit" className="btn-solid">
-        Start free →
+        {t.submit}
       </button>
-      <p className="mono-label mt-8">Upgrade to Pro or Believer anytime.</p>
+      <p className="mono-label mt-8">{t.upgrade}</p>
       <div aria-live="polite" className="fw-700 mt-8">
-        {success}
+        {successFor && fill(t.done, { email: successFor })}
       </div>
     </form>
   )
 }
 
 export default function FinalCta() {
+  const t = useT().final
   return (
     <Section id="final-cta">
       <div className="eyebrow-row">
-        <span className="eyebrow-tag">■ ACT IX // START HERE</span>
-        <span className="mono-label">ONE BRICK TODAY</span>
+        <span className="eyebrow-tag">■ {t.eyebrow}</span>
+        <span className="mono-label">{t.label}</span>
       </div>
-      <h2>
-        Save another 30-word PDF and forget it by Friday, or lay one brick today and still own it next month.
-      </h2>
+      <h2>{t.title}</h2>
 
       <div className="grid-2 mt-20">
         <div className="card-box">
-          <span className="mono-label">STEP 02 // CREATE YOUR FREE ACCOUNT</span>
-          <h3 className="mt-6">Lay your first brick in 60 seconds.</h3>
+          <span className="mono-label">{t.stepLabel}</span>
+          <h3 className="mt-6">{t.stepTitle}</h3>
           <SignupForm />
         </div>
 
         <div className="card-box">
-          <span className="mono-label">FOUNDER NOTE</span>
+          <span className="mono-label">{t.founderLabel}</span>
           <div className="row gap-12 mt-10">
             <div className="persona-portrait-frame founder-portrait" aria-hidden="true">
               <svg viewBox="0 0 64 64" width="56" height="56">
@@ -84,13 +86,10 @@ export default function FinalCta() {
             </div>
             <div>
               <strong>Bekhruz S.</strong>
-              <div className="mono-label">Builder, Atomic Words</div>
+              <div className="mono-label">{t.founderRole}</div>
             </div>
           </div>
-          <p className="muted-copy mt-12">
-            I used to keep massive vocabulary lists and still freeze when someone asked a direct question in English. One
-            brick at a time—reviewed before it slips—changed how I prepare and speak.
-          </p>
+          <p className="muted-copy mt-12">{t.founderNote}</p>
         </div>
       </div>
     </Section>

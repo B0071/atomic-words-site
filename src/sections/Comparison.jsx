@@ -1,25 +1,32 @@
 import { useState } from 'react'
 import Section from '../components/Section'
-import { comparisons, coreComparisonApps } from '../data/comparisons'
+import { coreComparisonApps } from '../data/comparisons'
+import { fill } from '../i18n/format'
+import { useContent, useT } from '../i18n/useI18n'
 
-const SEARCHABLE_APPS = Object.keys(comparisons).filter((name) => !coreComparisonApps.includes(name))
+// App names are the keys and stay the same in every language; an entry's
+// optional `label` is the name shown on screen (e.g. a translated "Notebook / Docs").
+const appLabel = (comparisons, app) => comparisons[app]?.label || app
 
 function ComparisonDetail({ app, onReportError }) {
+  const t = useT().compare
+  const { comparisons } = useContent()
   const data = comparisons[app]
+  const name = appLabel(comparisons, app)
   return (
     <div className="card-box mt-16">
       <div className="row-between wrap">
-        <h3>Atomic Words vs. {app}</h3>
+        <h3>{fill(t.vs, { app: name })}</h3>
         <span className="mono-label">{data.pricing}</span>
       </div>
 
       <div className="grid-2 mt-14">
         <div className="card-flat">
-          <span className="mono-label">WHERE {app.toUpperCase()} IS BETTER</span>
+          <span className="mono-label">{fill(t.better, { app: name.toUpperCase() })}</span>
           <p className="m-0 mt-6">{data.better}</p>
         </div>
         <div className="card-flat">
-          <span className="mono-label">WHERE ATOMIC WORDS IS DIFFERENT</span>
+          <span className="mono-label">{t.different}</span>
           <p className="m-0 mt-6">{data.different}</p>
         </div>
       </div>
@@ -28,8 +35,8 @@ function ComparisonDetail({ app, onReportError }) {
         <table className="mono-table">
           <thead>
             <tr>
-              <th>Dimension</th>
-              <th>{app}</th>
+              <th>{t.dimension}</th>
+              <th>{name}</th>
               <th>Atomic Words</th>
             </tr>
           </thead>
@@ -52,7 +59,7 @@ function ComparisonDetail({ app, onReportError }) {
           <div key={dimension} className="card-flat">
             <div className="mono-label">{dimension}</div>
             <div className="mt-4">
-              <strong>{app}:</strong> {theirs}
+              <strong>{name}:</strong> {theirs}
             </div>
             <div className="mt-4">
               <strong>Atomic Words:</strong> {ours}
@@ -62,9 +69,9 @@ function ComparisonDetail({ app, onReportError }) {
       </div>
 
       <div className="row-between wrap mt-14">
-        <span className="mono-label">Prices as of Nov 2026</span>
+        <span className="mono-label">{t.asOf}</span>
         <button type="button" className="btn-outline" onClick={onReportError}>
-          Report an error
+          {t.report}
         </button>
       </div>
     </div>
@@ -72,6 +79,9 @@ function ComparisonDetail({ app, onReportError }) {
 }
 
 export default function Comparison({ onRequestComparison }) {
+  const t = useT().compare
+  const { comparisons } = useContent()
+  const searchable = Object.keys(comparisons).filter((name) => !coreComparisonApps.includes(name))
   const [app, setApp] = useState('Anki')
   const [search, setSearch] = useState('')
 
@@ -82,19 +92,22 @@ export default function Comparison({ onRequestComparison }) {
 
   const handleSearch = (value) => {
     setSearch(value)
-    const match = value.trim()
-    if (comparisons[match]) setApp(match)
+    const match = value.trim().toLowerCase()
+    const found = Object.keys(comparisons).find(
+      (key) => key.toLowerCase() === match || appLabel(comparisons, key).toLowerCase() === match,
+    )
+    if (found) setApp(found)
   }
 
   return (
     <Section id="comparison">
       <div className="eyebrow-row">
-        <span className="eyebrow-tag">■ ACT VIII // 1:1 COMPARISON</span>
-        <span className="mono-label">Prices as of Nov 2026</span>
+        <span className="eyebrow-tag">■ {t.eyebrow}</span>
+        <span className="mono-label">{t.asOf}</span>
       </div>
-      <h2>Atomic Words vs. other tools—honest trade-offs.</h2>
+      <h2>{t.title}</h2>
 
-      <div className="pill-row mt-16" role="tablist" aria-label="Core comparison tabs">
+      <div className="pill-row mt-16" role="tablist" aria-label={t.tabsLabel}>
         {coreComparisonApps.map((name) => (
           <button
             key={name}
@@ -104,26 +117,26 @@ export default function Comparison({ onRequestComparison }) {
             aria-selected={app === name}
             onClick={() => pickTab(name)}
           >
-            {name}
+            {appLabel(comparisons, name)}
           </button>
         ))}
       </div>
 
       <div className="mt-14">
         <label htmlFor="compSearchInput" className="mono-label comp-search-label">
-          SEARCHABLE COMBOBOX // COMPARE WITH…
+          {t.searchLabel}
         </label>
         <input
           type="text"
           id="compSearchInput"
           className="comp-search-input"
           list="moreAppsDatalist"
-          placeholder="Type Busuu, Babbel, Vocabulary.com, Clozemaster, Lingvist, Readlang, LingQ…"
+          placeholder={t.searchPlaceholder}
           value={search}
           onChange={(e) => handleSearch(e.target.value)}
         />
         <datalist id="moreAppsDatalist">
-          {SEARCHABLE_APPS.map((name) => (
+          {searchable.map((name) => (
             <option key={name} value={name} />
           ))}
         </datalist>
@@ -132,10 +145,10 @@ export default function Comparison({ onRequestComparison }) {
       <ComparisonDetail app={app} onReportError={onRequestComparison} />
 
       <div className="card-box mt-20">
-        <h3>Don’t see your app here? Tell us. We’ll compare it honestly.</h3>
-        <p className="muted-copy mt-4">We list where each rival is stronger and link dated pricing.</p>
+        <h3>{t.missingTitle}</h3>
+        <p className="muted-copy mt-4">{t.missingBody}</p>
         <button type="button" className="btn-solid mt-10" onClick={onRequestComparison}>
-          Request a comparison →
+          {t.request}
         </button>
       </div>
     </Section>

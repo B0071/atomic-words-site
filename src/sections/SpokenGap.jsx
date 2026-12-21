@@ -1,11 +1,13 @@
 import Section from '../components/Section'
 import SectionHeader from '../components/SectionHeader'
+import Rich from '../components/Rich'
+import { useT } from '../i18n/useI18n'
 
 const PAPER = 'var(--bg-paper)'
 
-function Supercar() {
+function Supercar({ label }) {
   return (
-    <svg viewBox="0 0 320 150" width="100%" height="150" role="img" aria-label="Sleek monochrome supercar illustration">
+    <svg viewBox="0 0 320 150" width="100%" height="150" role="img" aria-label={label}>
       <g className="speed-line" stroke="currentColor" strokeWidth="1.5" opacity="0.55">
         <line x1="20" y1="42" x2="72" y2="42" />
         <line x1="12" y1="62" x2="58" y2="62" />
@@ -21,9 +23,9 @@ function Supercar() {
   )
 }
 
-function Jalopy() {
+function Jalopy({ label }) {
   return (
-    <svg viewBox="0 0 320 150" width="100%" height="150" role="img" aria-label="Dented jalopy car with smoke puffs">
+    <svg viewBox="0 0 320 150" width="100%" height="150" role="img" aria-label={label}>
       <g className="smoke-puff" fill="currentColor" opacity="0.45">
         <circle cx="268" cy="54" r="9" />
         <circle cx="282" cy="40" r="12" />
@@ -55,34 +57,19 @@ function GapCard({ left, right, stageLabel, vehicle, children }) {
 }
 
 export default function SpokenGap() {
+  const t = useT().gap
   return (
     <Section id="spoken-gap">
-      <SectionHeader
-        eyebrow="ACT // THE SPOKEN GAP"
-        label="PASSIVE RECOGNITION VS. LIVE SPEECH"
-        title="In your head it’s a supercar. Out loud it sputters like a jalopy."
-      >
-        Recognizing a word when reading is <span className="key-u">not the same</span> as calling it up on a live
-        call.
+      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title}>
+        <Rich text={t.lead} />
       </SectionHeader>
 
       <div className="grid-2 mt-22">
-        <GapCard
-          left="01 // ENGLISH IN YOUR MIND"
-          right="C1 DEPTH"
-          stageLabel="Aerodynamic supercar with speed lines"
-          vehicle={<Supercar />}
-        >
-          You read articles smoothly and think, <em>"I know that word."</em> Then the pause hits.
+        <GapCard left={t.mindLeft} right={t.mindRight} stageLabel={t.mindStage} vehicle={<Supercar label={t.supercar} />}>
+          <Rich text={t.mindBody} />
         </GapCard>
-        <GapCard
-          left="02 // ENGLISH YOU SPEAK"
-          right="UNPRACTICED RECALL"
-          stageLabel="Tilted jalopy emitting smoke"
-          vehicle={<Jalopy />}
-        >
-          Under real-time pressure, you fall back on safe filler phrases like <em>"very good"</em> or{' '}
-          <em>"big problem."</em>
+        <GapCard left={t.speakLeft} right={t.speakRight} stageLabel={t.speakStage} vehicle={<Jalopy label={t.jalopy} />}>
+          <Rich text={t.speakBody} />
         </GapCard>
       </div>
     </Section>
