@@ -50,7 +50,7 @@ export const pricingTiers = [
     features: [
       "Early access to beta features, 2–4 weeks before public release",
       "Unlimited word-family unlocks, Atomic Essays feedback and Atomic Drills",
-      "Vote on the roadmap + private Discord channel with the founders",
+      "Private Discord channel with the founders",
       "Name on the 'Founding Believers' wall (opt-in)",
       "Quarterly Believer merch pack",
       "Priority support & early-adopter price lock for life"

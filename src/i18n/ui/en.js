@@ -342,7 +342,7 @@ export default {
       ],
       [
         'Believer ($10/mo or $96/yr):',
-        'Everything in Pro + early beta access, unlimited word families/Essays/Drills, roadmap voting, founder Discord, quarterly merch pack, price lock.',
+        'Everything in Pro + early beta access, unlimited word families/Essays/Drills, founder Discord, quarterly merch pack, price lock.',
       ],
     ],
     terms: 'Cancel anytime · 7-day Pro trial · 30-day refund',

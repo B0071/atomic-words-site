@@ -10,5 +10,5 @@ export const faqs = [
   { q: "Obunani bekor qilish qanday?", a: "Keyingi toʻlovdan oldin istalgan vaqtda bir bosishda bekor qiling; hech qanday majburiy shartnoma yoʻq." },
   { q: "Pulni qaytarish siyosati qanday?", a: "7 kunlik Pro sinov va pullik tariflarda 30 kun ichida pulni qaytarish mavjud." },
   { q: "Maxfiyligim qanday himoyalanadi?", a: "Import qilingan fayllar faqat soʻzlar roʻyxatingizni oʻtkazish uchun ishlatiladi va keyin oʻchiriladi." },
-  { q: "Free, Pro va Believer farqi nimada?", a: "Free ($0, reklamasiz) — 50 tagacha faol gʻisht va 2 ta X-Ray; Pro ($5/oy yoki $48/yil) — cheksiz gʻisht, barcha 6 ta X-Ray va eksport; Believer ($10/oy yoki $96/yil) — bunga qoʻshimcha beta imkoniyatlarga erta kirish, cheksiz qoʻshimchalar, reja boʻyicha ovoz berish va har chorakda merch." }
+  { q: "Free, Pro va Believer farqi nimada?", a: "Free ($0, reklamasiz) — 50 tagacha faol gʻisht va 2 ta X-Ray; Pro ($5/oy yoki $48/yil) — cheksiz gʻisht, barcha 6 ta X-Ray va eksport; Believer ($10/oy yoki $96/yil) — bunga qoʻshimcha beta imkoniyatlarga erta kirish, cheksiz qoʻshimchalar, asoschilar bilan Discord va har chorakda merch." }
 ]
