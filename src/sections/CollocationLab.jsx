@@ -1,15 +1,14 @@
 import { useRef, useState } from 'react'
 import Section from '../components/Section'
 import SectionHeader from '../components/SectionHeader'
-import { collocationBricks } from '../data/collocations'
+import Rich from '../components/Rich'
+import { useContent, useT } from '../i18n/useI18n'
 
-const REGISTERS = [
-  ['all', 'All Pairs'],
-  ['workplace', 'Workplace'],
-  ['academic', 'Academic / Exam'],
-]
+const REGISTERS = ['all', 'workplace', 'academic']
 
 export default function CollocationLab() {
+  const t = useT().lab
+  const { collocationBricks } = useContent()
   const [register, setRegister] = useState('all')
   const [selectedId, setSelectedId] = useState(collocationBricks[0].id)
   const [revealed, setRevealed] = useState(false)
@@ -38,20 +37,15 @@ export default function CollocationLab() {
 
   return (
     <Section id="collocation-lab">
-      <SectionHeader
-        eyebrow="ACT // COLLOCATION LAB"
-        label="PHRASE PAIRING & SPOKEN CUE"
-        title="Words stick in pairs, not isolation."
-      >
-        Select a <span className="key-u">register</span> and <span className="key-u">brick pair</span> to inspect how a
-        collocation holds up in a live sentence.
+      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title}>
+        <Rich text={t.lead} />
       </SectionHeader>
 
       <div className="aw-lab-grid">
         <div className="card-box">
-          <span className="mono-label">01 // REGISTER FILTER</span>
-          <div className="aw-chip-row" role="group" aria-label="Filter collocations by register">
-            {REGISTERS.map(([value, label]) => (
+          <span className="mono-label">{t.registerStep}</span>
+          <div className="aw-chip-row" role="group" aria-label={t.registerGroup}>
+            {REGISTERS.map((value) => (
               <button
                 key={value}
                 type="button"
@@ -62,14 +56,14 @@ export default function CollocationLab() {
                   setRevealed(false)
                 }}
               >
-                {label}
+                {t.registers[value]}
               </button>
             ))}
           </div>
 
           <div className="mt-14">
-            <span className="mono-label">02 // CHOOSE A COLLOCATION BRICK</span>
-            <div className="aw-chip-row" role="group" aria-label="Select collocation brick">
+            <span className="mono-label">{t.brickStep}</span>
+            <div className="aw-chip-row" role="group" aria-label={t.brickGroup}>
               {list.map((b, idx) => (
                 <button
                   key={b.id}
@@ -93,21 +87,19 @@ export default function CollocationLab() {
               <div className="mono-label">{active.registerLabel}</div>
               <h3 className="mt-4">{active.phrase}</h3>
               <p className="muted-copy lab-target">
-                <strong>Spoken target:</strong> "{active.model}"
+                <strong>{t.spokenTarget}</strong> "{active.model}"
               </p>
             </div>
           </div>
         </div>
 
         <div className="card-box">
-          <span className="mono-label">03 // SPOKEN RETRIEVAL CHECK</span>
-          <h3 className="mt-6">Say it out loud before flipping the cue.</h3>
-          <p className="muted-copy mt-6">
-            Cover the target phrase in your head, answer the spoken situation, then reveal the model phrasing.
-          </p>
+          <span className="mono-label">{t.checkStep}</span>
+          <h3 className="mt-6">{t.checkTitle}</h3>
+          <p className="muted-copy mt-6">{t.checkBody}</p>
 
           <div className="card-flat mt-12">
-            <div className="mono-label">SITUATION</div>
+            <div className="mono-label">{t.situation}</div>
             <p className="m-0 mt-6 fw-600">{active.cue}</p>
           </div>
 
@@ -119,7 +111,7 @@ export default function CollocationLab() {
               aria-controls="awCueAnswerBox"
               onClick={() => setRevealed((r) => !r)}
             >
-              {revealed ? 'Hide model phrasing' : 'Reveal model phrasing'}
+              {revealed ? t.hide : t.reveal}
             </button>
             <div className="aw-tip-wrap">
               <button
@@ -136,18 +128,17 @@ export default function CollocationLab() {
                   }
                 }}
               >
-                ? Why collocations
+                {t.whyButton}
               </button>
             </div>
           </div>
 
           <div id="awCueAnswerBox" className="card-flat mt-12" hidden={!revealed} aria-live="polite">
-            <span className="mono-label">MODEL PHRASING</span>
+            <span className="mono-label">{t.modelLabel}</span>
             <p className="m-0 mt-6 fw-600">"{active.model}"</p>
           </div>
-          <div id="awLabTipBox" className="aw-tip-popover" role="region" aria-label="Collocation note" hidden={!tipOpen}>
-            <strong>Active retrieval rule:</strong> Learning <em>"mitigate"</em> alone leaves you searching for a noun
-            or verb frame in speech; learning <em>"mitigate the risk"</em> gives you a ready-made slot.
+          <div id="awLabTipBox" className="aw-tip-popover" role="region" aria-label={t.tipLabel} hidden={!tipOpen}>
+            <Rich text={t.tip} />
           </div>
         </div>
       </div>

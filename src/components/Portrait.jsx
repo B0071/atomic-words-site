@@ -55,7 +55,7 @@ const SHAPES = {
   ),
 }
 
-export default function Portrait({ id }) {
+export default function Portrait({ id, label }) {
   const patternId = `ht-${useId().replace(/:/g, '')}`
   return (
     <svg
@@ -64,7 +64,8 @@ export default function Portrait({ id }) {
       height="100%"
       className="portrait-halftone"
       role="img"
-      aria-label={`Composite portrait illustration for ${id}`}
+      aria-label={label}
+      aria-hidden={label ? undefined : true}
     >
       <defs>
         <pattern id={patternId} width="6" height="6" patternUnits="userSpaceOnUse">

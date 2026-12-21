@@ -147,6 +147,53 @@
   flex-shrink: 0;
 }
 
+/* Language switch: "EN ▾" pill with a small menu under it. */
+.lang-switch {
+  position: relative;
+}
+
+.lang-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 168px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-hard);
+  padding: 6px 0;
+  z-index: 95;
+}
+
+.lang-menu.open {
+  display: block;
+}
+
+.lang-menu-item {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  align-items: center;
+  text-align: left;
+  font-size: 14px;
+}
+
+.lang-menu-item:hover, .lang-menu-item:focus-visible {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}
+
+.lang-menu-item[aria-checked="true"] {
+  font-weight: 700;
+}
+
+.lang-menu-item[aria-checked="true"]::after {
+  content: "✓";
+  margin-left: auto;
+}
+
 .btn-pill {
   display: inline-flex;
   align-items: center;
@@ -278,8 +325,9 @@
   text-transform: uppercase;
 }
 
-/* The full link row needs ~955px; below that the hamburger menu takes over. */
-@media (min-width: 980px) {
+/* The full link row needs up to ~1030px (Uzbek labels are the longest);
+   below that the hamburger menu takes over. */
+@media (min-width: 1060px) {
   .nav-links {
     display: flex;
   }
@@ -310,5 +358,39 @@
 @media (min-width: 960px) {
   .sticky-mobile-cta {
     display: none;
+  }
+}
+
+/* Narrow phones: logo, language, theme and menu must share ~320px.
+   The theme button shows an icon and the language arrow is dropped. */
+.theme-icon {
+  display: none;
+}
+
+@media (max-width: 400px) {
+  .nav-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .nav-controls {
+    gap: 4px;
+  }
+  .nav-controls .btn-pill {
+    padding: 0 10px;
+  }
+  .lang-switch-caret,
+  .theme-label {
+    display: none;
+  }
+  .theme-icon {
+    display: inline;
+    font-size: 15px;
+  }
+  /* Long translated toggle labels wrap instead of pushing the page wider. */
+  .btn-pill {
+    white-space: normal;
+    text-align: center;
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
 }

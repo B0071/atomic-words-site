@@ -1,23 +1,21 @@
 import { useState } from 'react'
 import Section from '../components/Section'
 import { comparisonTracker as initialTracker, ideaBoard as initialIdeas } from '../data/roadmap'
+import { useContent, useT } from '../i18n/useI18n'
 import ImportForm from './talk/ImportForm'
 import IdeaForm from './talk/IdeaForm'
 import CompareRequestForm from './talk/CompareRequestForm'
 import BrokenForm from './talk/BrokenForm'
 import IdeaBoard from './talk/IdeaBoard'
 
-const TALK_TABS = [
-  ['import', 'Import my words'],
-  ['idea', 'Share an idea'],
-  ['compare', 'Request a comparison'],
-  ['broken', 'Something’s broken'],
-]
+const TALK_TABS = ['import', 'idea', 'compare', 'broken']
 
 const VOTE_BUDGET = 3
 const VOTES_ALREADY_USED = 1 // sample state: this visitor has spent one vote
 
 export default function TalkToUs({ tab, onTabChange }) {
+  const t = useT().talk
+  const { ideaBoard: localizedIdeas } = useContent()
   const [ideas, setIdeas] = useState(initialIdeas)
   const [votesUsed, setVotesUsed] = useState(VOTES_ALREADY_USED)
   const [sort, setSort] = useState('top')
@@ -25,7 +23,7 @@ export default function TalkToUs({ tab, onTabChange }) {
 
   const addIdea = ({ title, category }) => {
     setIdeas((prev) => [
-      { id: `i-${Date.now()}`, title, category, votes: 1, status: 'Under review', created: prev.length + 1, voted: true },
+      { id: `i-${Date.now()}`, title, category, votes: 1, status: 'review', created: prev.length + 1, voted: true },
       ...prev,
     ])
   }
@@ -40,19 +38,24 @@ export default function TalkToUs({ tab, onTabChange }) {
   }
 
   const addComparisonRequest = (app) => {
-    setTracker((prev) => [...prev, { app, status: 'Queued', requests: 1 }])
+    setTracker((prev) => [...prev, { app, status: 'queued', requests: 1 }])
   }
+
+  // Votes live in state; the sample ideas' titles follow the current language.
+  // Ideas a visitor posts keep the text they typed.
+  const titles = Object.fromEntries(localizedIdeas.map((idea) => [idea.id, idea.title]))
+  const shownIdeas = ideas.map((idea) => (titles[idea.id] ? { ...idea, title: titles[idea.id] } : idea))
 
   return (
     <Section id="talk-to-us">
       <div className="eyebrow-row">
-        <span className="eyebrow-tag">■ ACT // TALK TO US</span>
-        <span className="mono-label">DIRECT DESK &amp; IDEA BOARD</span>
+        <span className="eyebrow-tag">■ {t.eyebrow}</span>
+        <span className="mono-label">{t.label}</span>
       </div>
-      <h2>Imports, ideas, comparison requests, or bug reports.</h2>
+      <h2>{t.title}</h2>
 
-      <div className="pill-row mt-16" role="tablist" aria-label="Talk to us topics">
-        {TALK_TABS.map(([key, label]) => (
+      <div className="pill-row mt-16" role="tablist" aria-label={t.tabsLabel}>
+        {TALK_TABS.map((key) => (
           <button
             key={key}
             type="button"
@@ -61,7 +64,7 @@ export default function TalkToUs({ tab, onTabChange }) {
             aria-selected={tab === key}
             onClick={() => onTabChange(key)}
           >
-            {label}
+            {t.tabs[key]}
           </button>
         ))}
       </div>
@@ -74,7 +77,7 @@ export default function TalkToUs({ tab, onTabChange }) {
       </div>
 
       <IdeaBoard
-        ideas={ideas}
+        ideas={shownIdeas}
         votesLeft={Math.max(0, VOTE_BUDGET - votesUsed)}
         sort={sort}
         onSortChange={setSort}

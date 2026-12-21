@@ -1,78 +1,82 @@
 import { useState } from 'react'
 import BrickLogo from '../components/BrickLogo'
+import LanguageSwitch from './LanguageSwitch'
+import { useT } from '../i18n/useI18n'
 
+// [href, key into the nav strings]
 const PRIMARY_LINKS = [
-  ['#problem', 'Problem'],
-  ['#how-it-works', 'Method'],
-  ['#personas', 'Is it for you?'],
-  ['#health-xray', 'Health X-Ray'],
-  ['#pricing', 'Pricing'],
-  ['#comparison', 'Compare'],
+  ['#problem', 'problem'],
+  ['#how-it-works', 'method'],
+  ['#personas', 'forYou'],
+  ['#health-xray', 'xray'],
+  ['#pricing', 'pricing'],
+  ['#comparison', 'compare'],
 ]
 
 const MORE_LINKS_BEFORE_SHOP = [
-  ['#fit-check', 'Honest Fit Check'],
-  ['#testimonials', 'Testimonials'],
-  ['#switching', 'Switching & Import'],
-  ['#essays-drills', 'Essays & Drills'],
-  ['#merch-teaser', 'Merch & Shop'],
+  ['#fit-check', 'fitCheck'],
+  ['#testimonials', 'testimonials'],
+  ['#switching', 'switching'],
+  ['#essays-drills', 'essays'],
+  ['#merch-teaser', 'merch'],
 ]
 const MORE_LINKS_AFTER_SHOP = [
-  ['#talk-to-us', 'Talk To Us & Roadmap'],
-  ['#faq', 'FAQ'],
+  ['#talk-to-us', 'talk'],
+  ['#faq', 'faq'],
 ]
 
 const DRAWER_LINKS_BEFORE_SHOP = [
-  ['#problem', 'Problem'],
-  ['#how-it-works', 'Method'],
-  ['#personas', 'Is it for you?'],
-  ['#fit-check', 'Honest Fit Check'],
-  ['#health-xray', 'Health X-Ray'],
-  ['#pricing', 'Pricing'],
-  ['#testimonials', 'Testimonials'],
-  ['#comparison', 'Compare'],
-  ['#switching', 'Switching & Import'],
-  ['#essays-drills', 'Essays & Drills'],
-  ['#merch-teaser', 'Merch Teaser'],
+  ['#problem', 'problem'],
+  ['#how-it-works', 'method'],
+  ['#personas', 'forYou'],
+  ['#fit-check', 'fitCheck'],
+  ['#health-xray', 'xray'],
+  ['#pricing', 'pricing'],
+  ['#testimonials', 'testimonials'],
+  ['#comparison', 'compare'],
+  ['#switching', 'switching'],
+  ['#essays-drills', 'essays'],
+  ['#merch-teaser', 'merchTeaser'],
 ]
 const DRAWER_LINKS_AFTER_SHOP = [
-  ['#talk-to-us', 'Talk To Us & Idea Board'],
-  ['#faq', 'FAQ'],
-  ['#final-cta', 'Start Free →'],
+  ['#talk-to-us', 'talkDrawer'],
+  ['#faq', 'faq'],
+  ['#final-cta', 'startFree'],
 ]
 
 export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
+  const t = useT().nav
   const [moreOpen, setMoreOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
 
   const closeMore = () => setMoreOpen(false)
   const closeDrawer = () => setDrawerOpen(false)
 
-  const moreLink = ([href, label]) => (
+  const moreLink = ([href, key]) => (
     <a key={href} href={href} className="nav-more-item" role="menuitem" onClick={closeMore}>
-      {label}
+      {t[key]}
     </a>
   )
-  const drawerLink = ([href, label]) => (
+  const drawerLink = ([href, key]) => (
     <a key={href} href={href} onClick={closeDrawer}>
-      {label}
+      {t[key]}
     </a>
   )
 
   return (
     <header className="site-nav" role="banner">
       <div className="nav-inner">
-        <a href="#top" className="brand-mark" aria-label="Atomic Words Home">
+        <a href="#top" className="brand-mark" aria-label={t.home}>
           <BrickLogo />
           <span className="brand-wordmark">
             Atomic <span className="brand-badge">WORDS</span>
           </span>
         </a>
 
-        <nav className="nav-links" aria-label="Primary navigation">
-          {PRIMARY_LINKS.map(([href, label]) => (
+        <nav className="nav-links" aria-label={t.primary}>
+          {PRIMARY_LINKS.map(([href, key]) => (
             <a key={href} href={href} className="nav-link">
-              {label}
+              {t[key]}
             </a>
           ))}
           <div className="nav-more-wrap">
@@ -83,7 +87,7 @@ export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
               aria-controls="moreNavMenu"
               onClick={() => setMoreOpen((open) => !open)}
             >
-              More ▾
+              {t.more}
             </button>
             <div className={`nav-more-menu${moreOpen ? ' open' : ''}`} id="moreNavMenu" role="menu">
               {MORE_LINKS_BEFORE_SHOP.map(moreLink)}
@@ -96,32 +100,36 @@ export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
                   onOpenShop()
                 }}
               >
-                Open Merch Shop
+                {t.openShop}
               </button>
               {MORE_LINKS_AFTER_SHOP.map(moreLink)}
             </div>
           </div>
           <a href="#final-cta" className="btn-solid">
-            Start
+            {t.start}
           </a>
         </nav>
 
         <div className="nav-controls">
+          <LanguageSwitch />
           <button
             type="button"
             className="btn-pill"
             aria-pressed={theme === 'dark'}
-            aria-label="Toggle dark or light mode"
+            aria-label={t.themeToggle}
             onClick={onToggleTheme}
           >
-            {theme === 'dark' ? 'Light' : 'Dark'}
+            <span className="theme-label">{theme === 'dark' ? t.light : t.dark}</span>
+            <span className="theme-icon" aria-hidden="true">
+              {theme === 'dark' ? '☀' : '☾'}
+            </span>
           </button>
           <button
             type="button"
             className="hamburger-btn"
             aria-expanded={drawerOpen}
             aria-controls="mobileDrawer"
-            aria-label="Open menu"
+            aria-label={t.openMenu}
             onClick={() => setDrawerOpen((open) => !open)}
           >
             ☰
@@ -139,7 +147,7 @@ export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
             onOpenShop()
           }}
         >
-          Merch Shop (10 Items) →
+          {t.shopDrawer}
         </button>
         {DRAWER_LINKS_AFTER_SHOP.map(drawerLink)}
       </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Section from '../components/Section'
-import { faqs } from '../data/faqs'
+import { useContent, useT } from '../i18n/useI18n'
 
 function FaqItem({ item, idx }) {
   const [open, setOpen] = useState(false)
@@ -25,16 +25,18 @@ function FaqItem({ item, idx }) {
 }
 
 export default function Faq() {
+  const t = useT().faq
+  const { faqs } = useContent()
   return (
     <Section id="faq">
       <div className="eyebrow-row">
-        <span className="eyebrow-tag">■ ACT // FAQ</span>
-        <span className="mono-label">STRAIGHT ANSWERS</span>
+        <span className="eyebrow-tag">■ {t.eyebrow}</span>
+        <span className="mono-label">{t.label}</span>
       </div>
-      <h2>Questions learners ask before laying Brick #1.</h2>
+      <h2>{t.title}</h2>
       <div className="mt-18">
         {faqs.map((item, idx) => (
-          <FaqItem key={item.q} item={item} idx={idx} />
+          <FaqItem key={idx} item={item} idx={idx} />
         ))}
       </div>
     </Section>

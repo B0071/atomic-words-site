@@ -1,18 +1,20 @@
 import { useState } from 'react'
 import Section from '../components/Section'
 import SectionHeader from '../components/SectionHeader'
-import { quizQuestions } from '../data/fitCheck'
+import Rich from '../components/Rich'
 import { isEmail } from '../hooks/validation'
+import { fill } from '../i18n/format'
+import { useContent, useT } from '../i18n/useI18n'
 
 const TEST_SIZE = 10
 
-function TenWordOutcome({ score }) {
+function TenWordOutcome({ score, t }) {
   if (score >= 8) {
     return (
       <>
-        Your method works. Keep it.{' '}
+        {t.outcomeHigh}{' '}
         <a href="#final-cta" className="btn-outline outcome-cta">
-          Remind me in 30 days
+          {t.remind}
         </a>
       </>
     )
@@ -20,24 +22,25 @@ function TenWordOutcome({ score }) {
   if (score >= 5) {
     return (
       <>
-        Close. Try laying 1 brick a day alongside your current method for 14 days.{' '}
+        {t.outcomeMid}{' '}
         <a href="#pricing" className="btn-solid outcome-cta">
-          Start free
+          {t.startFree}
         </a>
       </>
     )
   }
   return (
     <>
-      Your words are fading. Atomic Words was built for this.{' '}
+      {t.outcomeLow}{' '}
       <a href="#final-cta" className="btn-solid outcome-cta">
-        Lay your first brick
+        {t.layFirst}
       </a>
     </>
   )
 }
 
 function TenWordTest() {
+  const t = useT().fit
   const [checked, setChecked] = useState(() => Array(TEST_SIZE).fill(false))
   const score = checked.filter(Boolean).length
 
@@ -45,18 +48,15 @@ function TenWordTest() {
 
   return (
     <div className="card-box mt-22" id="tenWordTestBox">
-      <span className="mono-label">INLINE SELF-AUDIT // NO SIGNUP</span>
-      <h3 className="mt-4">The 10-Word Spoken Test</h3>
-      <p className="muted-copy mt-4">
-        Step 1: Write or think of 10 words you learned about 3 weeks ago. Step 2: Check each one you used in a spoken
-        sentence without looking.
-      </p>
+      <span className="mono-label">{t.testLabel}</span>
+      <h3 className="mt-4">{t.testTitle}</h3>
+      <p className="muted-copy mt-4">{t.testBody}</p>
 
       <div className="grid-2 word-test-grid">
         {checked.map((isChecked, idx) => (
           <div key={idx} className="word-test-row">
             <label htmlFor={`w10-${idx}`} className="word-test-label">
-              Word #{idx + 1}: Used it in a spoken sentence without looking
+              {fill(t.testRow, { n: idx + 1 })}
             </label>
             <input type="checkbox" id={`w10-${idx}`} checked={isChecked} onChange={() => toggle(idx)} />
           </div>
@@ -64,52 +64,33 @@ function TenWordTest() {
       </div>
 
       <div className="row-between wrap gap-10 mt-14">
-        <strong className="font-mono">SCORE: {score} / 10 (Threshold: 8)</strong>
+        <strong className="font-mono">{fill(t.score, { score })}</strong>
         <div aria-live="polite" className="fw-700">
-          <TenWordOutcome score={score} />
+          <TenWordOutcome score={score} t={t} />
         </div>
       </div>
     </div>
   )
 }
 
-function quizVerdict(answers) {
+function quizVerdict(answers, t) {
+  const v = t.verdicts
   const [speechYes, threeWeekYes, skipYes, dreadYes, grammarYes, examSoonYes] = answers
   if (grammarYes || examSoonYes) {
-    return {
-      title: 'Honest pause before switching.',
-      body: grammarYes
-        ? 'If you need a structured grammar course from scratch, start with a grammar foundation first.'
-        : 'If your exam or deadline is within 7 days, short-term cramming makes sense for tomorrow—Atomic Words is built for lasting recall.',
-      href: '#pricing',
-      cta: 'Start free',
-    }
+    return { title: v.pause.title, body: grammarYes ? v.pause.grammar : v.pause.exam, href: '#pricing', cta: t.startFree }
   }
   if (speechYes && threeWeekYes && !skipYes && !dreadYes) {
-    return {
-      title: 'Stay put.',
-      body: "Your current system already supports 3-week recall and live speech without backlog dread. Don't pay a switching cost unnecessarily.",
-      href: '#final-cta',
-      cta: 'Remind me in 30 days',
-    }
+    return { title: v.stay.title, body: v.stay.body, href: '#final-cta', cta: t.remind }
   }
   if (!threeWeekYes && skipYes) {
-    return {
-      title: 'Good fit.',
-      body: 'Words slipping after 3+ weeks plus regular skipped days is the exact gap Atomic Words was designed to calm.',
-      href: '#pricing',
-      cta: 'Start free',
-    }
+    return { title: v.fit.title, body: v.fit.body, href: '#pricing', cta: t.startFree }
   }
-  return {
-    title: 'Try it alongside.',
-    body: 'Mixed signals: test 1 brick a day on Free for 14 days alongside your current habit and judge by your own recall.',
-    href: '#pricing',
-    cta: 'Start free',
-  }
+  return { title: v.mixed.title, body: v.mixed.body, href: '#pricing', cta: t.startFree }
 }
 
 function SwitchQuiz() {
+  const t = useT().fit
+  const { quizQuestions } = useContent()
   const [answers, setAnswers] = useState([])
   const step = answers.length
   const done = step >= quizQuestions.length
@@ -117,7 +98,7 @@ function SwitchQuiz() {
 
   let stage
   if (done) {
-    const verdict = quizVerdict(answers)
+    const verdict = quizVerdict(answers, t)
     stage = (
       <div className="card-flat">
         <h4>{verdict.title}</h4>
@@ -127,7 +108,7 @@ function SwitchQuiz() {
             {verdict.cta}
           </a>
           <button type="button" className="btn-outline" onClick={() => setAnswers([])}>
-            Take the quiz again
+            {t.again}
           </button>
         </div>
       </div>
@@ -141,10 +122,10 @@ function SwitchQuiz() {
         </p>
         <div className="row gap-10 mt-12">
           <button type="button" className="btn-solid" onClick={() => answer(true)}>
-            Yes
+            {t.yes}
           </button>
           <button type="button" className="btn-outline" onClick={() => answer(false)}>
-            No
+            {t.no}
           </button>
         </div>
       </>
@@ -155,10 +136,10 @@ function SwitchQuiz() {
     <div className="card-box mt-20" id="switchQuizBox">
       <div className="row-between wrap">
         <div>
-          <span className="mono-label">6-QUESTION DIAGNOSTIC</span>
-          <h3 className="mt-4">Should you switch?</h3>
+          <span className="mono-label">{t.quizLabel}</span>
+          <h3 className="mt-4">{t.quizTitle}</h3>
         </div>
-        <div aria-label="Quiz progress">
+        <div aria-label={t.quizProgress}>
           {quizQuestions.map((q, i) => (
             <span key={q.id}>
               <span className={`mono-label quiz-dot${i < step ? ' done' : ''}`}>{i + 1}</span>{' '}
@@ -174,54 +155,48 @@ function SwitchQuiz() {
 }
 
 function HybridReminder() {
+  const t = useT().fit
   const [formOpen, setFormOpen] = useState(false)
   const [email, setEmail] = useState('')
-  const [status, setStatus] = useState('')
+  const [status, setStatus] = useState(null)
 
   const submit = () => {
     const trimmed = email.trim()
-    setStatus(
-      isEmail(trimmed)
-        ? `30-day reminder scheduled for ${trimmed} (sample confirmation).`
-        : 'Enter a valid email address first.',
-    )
+    setStatus(isEmail(trimmed) ? { email: trimmed } : { invalid: true })
   }
 
   return (
     <div className="card-box mt-20">
-      <h3>Not sure? Run both for 14 days.</h3>
-      <p className="muted-copy mt-6">
-        Keep your current method. Lay one brick a day on Free. If your 10-word test improves, switch. If it doesn’t,
-        you’ve lost nothing.
-      </p>
+      <h3>{t.hybridTitle}</h3>
+      <p className="muted-copy mt-6">{t.hybridBody}</p>
       <div className="row-wrap gap-12 mt-12">
         <a href="#pricing" className="btn-solid">
-          Start free
+          {t.startFree}
         </a>
         <button type="button" className="btn-outline" onClick={() => setFormOpen(true)}>
-          Remind me in 30 days
+          {t.remind}
         </button>
       </div>
       {formOpen && (
         <div className="mt-12">
           <div className="row-wrap">
             <label htmlFor="remind30Email" className="sr-only">
-              Email for 30-day reminder
+              {t.emailLabel}
             </label>
             <input
               type="email"
               id="remind30Email"
               className="input-inline"
-              placeholder="you@example.com"
+              placeholder={t.emailPlaceholder}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
             <button type="button" className="btn-solid" onClick={submit}>
-              Set reminder
+              {t.setReminder}
             </button>
           </div>
           <p aria-live="polite" className="mono-label mt-6">
-            {status}
+            {status && (status.invalid ? t.invalidEmail : fill(t.reminderSet, status))}
           </p>
         </div>
       )}
@@ -230,39 +205,29 @@ function HybridReminder() {
 }
 
 export default function FitCheck() {
+  const t = useT().fit
   return (
     <Section id="fit-check" className="section-inverted fit-check-section">
-      <SectionHeader
-        eyebrow="ACT // HONEST FIT CHECK"
-        label="NO HARD SELL"
-        face="•_•"
-        title="The best method is the one that’s already working."
-      >
-        If you can pick 10 words you learned three weeks ago and use at least 8 in a spoken sentence without looking,
-        and you rarely skip 2–3 days in a row, <span className="key-u">keep your system</span>. Switching has a cost,
-        and you’d be paying it for nothing.
+      <SectionHeader eyebrow={t.eyebrow} label={t.label} face="•_•" title={t.title}>
+        <Rich text={t.lead} />
       </SectionHeader>
 
       <div className="grid-2 mt-22">
         <div className="card-box">
-          <span className="mono-label">STAY WITH YOUR METHOD IF…</span>
+          <span className="mono-label">{t.stayTitle}</span>
           <ul className="card-list">
-            <li>You use most new words in real speaking or writing within a week.</li>
-            <li>You can still recall words after 3+ weeks.</li>
-            <li>You rarely skip 2–3 days in a row.</li>
-            <li>Your system feels sustainable, with no backlog dread.</li>
-            <li>You’re happy with the tools you already use.</li>
+            {t.stayList.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </div>
 
         <div className="card-box">
-          <span className="mono-label">ATOMIC WORDS ISN’T BUILT FOR…</span>
+          <span className="mono-label">{t.notForTitle}</span>
           <ul className="card-list">
-            <li>Absolute beginners who need a grammar course.</li>
-            <li>Learners of languages other than English.</li>
-            <li>Last-minute crammers: cramming works for tomorrow’s exam.</li>
-            <li>Anyone unwilling to spend ~15 minutes most days.</li>
-            <li>Anyone who wants a streak-and-XP game.</li>
+            {t.notForList.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
           </ul>
         </div>
       </div>

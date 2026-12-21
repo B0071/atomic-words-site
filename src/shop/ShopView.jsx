@@ -1,10 +1,13 @@
 import { useState } from 'react'
-import { shopProducts } from '../data/merch'
 import { believerPrice, formatPrice } from './pricing'
+import { fill } from '../i18n/format'
+import { useContent, useT } from '../i18n/useI18n'
 
-const SIZES = ['Standard', 'S', 'M', 'L', 'XL']
+// 'standard' is shown translated; letter sizes are the same everywhere.
+const SIZES = ['standard', 'S', 'M', 'L', 'XL']
 
 function ProductCard({ product, discount, onAdd }) {
+  const t = useT().shop
   const [size, setSize] = useState(SIZES[0])
   const believer = formatPrice(believerPrice(product.price))
 
@@ -15,58 +18,62 @@ function ProductCard({ product, discount, onAdd }) {
       <div className="font-mono mt-6">
         {discount ? (
           <>
-            <s>{formatPrice(product.price)}</s> <strong>{believer} (Believer)</strong>
+            <s>{formatPrice(product.price)}</s> <strong>{fill(t.believerTag, { price: believer })}</strong>
           </>
         ) : (
           <>
-            <strong>{formatPrice(product.price)}</strong> <span className="muted-copy">· Believer: {believer}</span>
+            <strong>{formatPrice(product.price)}</strong> <span className="muted-copy">{fill(t.believerPrice, { price: believer })}</span>
           </>
         )}
       </div>
       <div className="form-field mt-10">
-        <label htmlFor={`size-${product.id}`}>Size / Option</label>
+        <label htmlFor={`size-${product.id}`}>{t.size}</label>
         <select id={`size-${product.id}`} value={size} onChange={(e) => setSize(e.target.value)}>
           {SIZES.map((s) => (
-            <option key={s}>{s}</option>
+            <option key={s} value={s}>
+              {s === 'standard' ? t.standard : s}
+            </option>
           ))}
         </select>
       </div>
       <button type="button" className="btn-solid w-full" onClick={() => onAdd(product, size)}>
-        Add to cart
+        {t.add}
       </button>
     </div>
   )
 }
 
 export default function ShopView({ hidden, discount, onToggleDiscount, cartCount, onOpenCart, onAdd, onBack }) {
+  const t = useT().shop
+  const { shopProducts } = useContent()
   return (
-    <section id="merchShopView" className="section-block" hidden={hidden} aria-label="Atomic Words Merch Shop">
+    <section id="merchShopView" className="section-block" hidden={hidden} aria-label={t.region}>
       <div className="container">
         <div className="row-between wrap gap-10">
           <div className="eyebrow-row mb-0">
-            <span className="eyebrow-tag">■ SHOP // BRICK OBJECTS</span>
-            <span className="mono-label">10 MONOCHROME ITEMS</span>
+            <span className="eyebrow-tag">■ {t.eyebrow}</span>
+            <span className="mono-label">{t.label}</span>
           </div>
           <div className="row">
             <button type="button" className={`btn-pill${discount ? ' active' : ''}`} aria-pressed={discount} onClick={onToggleDiscount}>
-              Apply Believer 15% Off
+              {t.discount}
             </button>
             <button type="button" className="btn-outline" onClick={onOpenCart}>
-              Cart ({cartCount})
+              {fill(t.cart, { n: cartCount })}
             </button>
             <button type="button" className="btn-solid" onClick={onBack}>
-              ← Back to Page
+              {t.back}
             </button>
           </div>
         </div>
 
-        <h2 className="mt-14">Believer price saves 15% on every item.</h2>
+        <h2 className="mt-14">{t.title}</h2>
         <div className="grid-3 mt-20">
           {shopProducts.map((product) => (
             <ProductCard key={product.id} product={product} discount={discount} onAdd={onAdd} />
           ))}
         </div>
-        <p className="mono-label mt-20">Shipping worldwide · Free shipping for Believers</p>
+        <p className="mono-label mt-20">{t.shipping}</p>
       </div>
     </section>
   )

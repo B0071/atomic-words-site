@@ -1,40 +1,40 @@
+import { LANGUAGES } from '../i18n/languages'
+import { useLanguage, useT } from '../i18n/useI18n'
+
 const LINKS = [
-  ['#faq', 'Privacy'],
-  ['#faq', 'Terms'],
-  ['#pricing', 'Refunds'],
-  ['#talk-to-us', 'Contact'],
-  ['#roadmap', 'Roadmap'],
+  ['#faq', 'privacy'],
+  ['#faq', 'terms'],
+  ['#pricing', 'refunds'],
+  ['#talk-to-us', 'contact'],
+  ['#roadmap', 'roadmap'],
 ]
 
-const LANGUAGES = ['en', 'uz', 'ru', 'es', 'de']
-
 export default function Footer() {
+  const { lang, setLang } = useLanguage()
+  const t = useT()
+
   return (
     <footer className="section-block site-footer">
       <div className="container">
-        <p className="mono-label footer-note">
-          Methodology note: Spaced recall intervals and active retrieval follow forgetting-curve research
-          (Ebbinghaus; Cepeda et al. 2006; Roediger &amp; Karpicke 2006). All learner figures, metrics, and
-          prices in this vision mockup are sample data.
-        </p>
+        <p className="mono-label footer-note">{t.footer.note}</p>
 
         <div className="footer-bar">
           <div className="footer-links">
-            {LINKS.map(([href, label]) => (
-              <a key={label} href={href}>
-                {label}
+            {LINKS.map(([href, key]) => (
+              <a key={key} href={href}>
+                {t.footer[key]}
               </a>
             ))}
           </div>
 
           <div className="row">
             <label htmlFor="footerLangSelect" className="mono-label">
-              LANG:
+              {t.lang.footerLabel}
             </label>
-            <select id="footerLangSelect" className="footer-lang" defaultValue="en">
-              {LANGUAGES.map((code) => (
-                <option key={code} value={code}>
-                  {code.toUpperCase()}
+            <select id="footerLangSelect" className="footer-lang" value={lang} onChange={(e) => setLang(e.target.value)}>
+              {LANGUAGES.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.short} · {l.name}
                 </option>
               ))}
             </select>

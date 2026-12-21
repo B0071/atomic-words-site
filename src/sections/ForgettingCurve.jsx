@@ -2,7 +2,10 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import Section from '../components/Section'
 import SectionHeader from '../components/SectionHeader'
 import { prefersReducedMotion } from '../hooks/motion'
+import Rich from '../components/Rich'
 import { fixedDailyBricks, retentionMilestones } from '../data/retention'
+import { fill } from '../i18n/format'
+import { useContent, useT } from '../i18n/useI18n'
 
 // Chart geometry (SVG units).
 const X_COORDS = [56, 122, 188, 254, 320]
@@ -16,6 +19,8 @@ const CRAM_PATH = linePath('cram')
 const ATOMIC_PATH = linePath('atomic')
 
 function RecallCurve({ playCount, onReplay }) {
+  const t = useT().curve
+  const milestones = useContent().retentionMilestones
   const [dayIdx, setDayIdx] = useState(0)
   const atomicRef = useRef(null)
 
@@ -40,25 +45,25 @@ function RecallCurve({ playCount, onReplay }) {
     return () => cancelAnimationFrame(frame)
   }, [playCount])
 
-  const active = retentionMilestones[dayIdx]
+  const active = milestones[dayIdx]
 
   return (
     <div className="card-box">
       <div className="row-between wrap">
-        <h3>Recall Curve (Day 1 to Day 30)</h3>
+        <h3>{t.chartTitle}</h3>
         <button type="button" className="btn-pill" onClick={onReplay}>
-          Replay Curve
+          {t.replay}
         </button>
       </div>
 
-      <div className="chart-legend" aria-label="Chart legend">
+      <div className="chart-legend" aria-label={t.legendLabel}>
         <span>
           <span className="legend-swatch hollow" />
-          Cram Dump (95% → 45% → 25% → 18% → 11%)
+          {t.legendCram}
         </span>
         <span>
           <span className="legend-swatch filled" />
-          Atomic Words (95% → 84% → 80% → 84% → 84%)
+          {t.legendAtomic}
         </span>
       </div>
 
@@ -67,7 +72,7 @@ function RecallCurve({ playCount, onReplay }) {
         width="100%"
         height="210"
         role="img"
-        aria-label="Forgetting curve comparison across Day 1, Day 3, Day 7, Day 14, and Day 30"
+        aria-label={t.chartLabel}
       >
         {GRID_YS.map((y) => (
           <line key={y} x1="36" y1={y} x2="340" y2={y} stroke="currentColor" strokeOpacity="0.15" strokeDasharray="3 3" />
@@ -77,7 +82,7 @@ function RecallCurve({ playCount, onReplay }) {
         {/* Sweet spot band (80–85%) */}
         <rect x="36" y="49" width="304" height="9" fill="currentColor" fillOpacity="0.12" />
         <text x="340" y="45" textAnchor="end" {...AXIS_FONT}>
-          SWEET SPOT 80–85%
+          {t.sweetSpot}
         </text>
 
         <text x="28" y="28" textAnchor="end" {...AXIS_FONT}>100%</text>
@@ -106,7 +111,7 @@ function RecallCurve({ playCount, onReplay }) {
         </g>
       </svg>
 
-      <div className="d-btn-row" role="group" aria-label="Select retention milestone day">
+      <div className="d-btn-row" role="group" aria-label={t.dayGroup}>
         {retentionMilestones.map((m, i) => (
           <button key={m.day} type="button" className={`d-btn${i === dayIdx ? ' active' : ''}`} onClick={() => setDayIdx(i)}>
             {m.day}
@@ -115,10 +120,8 @@ function RecallCurve({ playCount, onReplay }) {
       </div>
 
       <div className="card-flat mt-10" aria-live="polite">
-        <div className="mono-label">{active.label} SNAPSHOT</div>
-        <div className="fw-700 mt-4">
-          Atomic Words: {active.atomic}% recall vs. Cram Dump: {active.cram}% recall
-        </div>
+        <div className="mono-label">{fill(t.snapshot, active)}</div>
+        <div className="fw-700 mt-4">{fill(t.versus, active)}</div>
         <p className="muted-copy m-0 mt-4">{active.note}</p>
       </div>
     </div>
@@ -135,6 +138,7 @@ function recallAt(days) {
 }
 
 function PaceCalculator() {
+  const t = useT().curve
   const [minutes, setMinutes] = useState(15)
   const [months, setMonths] = useState(3)
 
@@ -145,21 +149,21 @@ function PaceCalculator() {
   const recall = recallAt(days)
 
   const metrics = [
-    ['BRICKS LAID', laid],
-    ['MATURE (>21D)', mature],
-    ['ATOMIC RECALL', `${recall.atomic}%`],
-    ['CRAM RECALL', `${recall.cram}%`],
+    [t.laid, laid],
+    [t.mature, mature],
+    [t.atomicRecall, `${recall.atomic}%`],
+    [t.cramRecall, `${recall.cram}%`],
   ]
 
   return (
     <div className="card-box">
-      <h3>90-Day Pace &amp; Horizon Simulator</h3>
+      <h3>{t.calcTitle}</h3>
       <p className="muted-copy mt-4">
-        Fixed intake: <strong>{pace} new bricks/day</strong>.
+        <Rich text={fill(t.fixedIntake, { pace })} />
       </p>
 
       <div className="form-field mt-14">
-        <label htmlFor="calcMinutesSlider">Daily study time: {minutes} min/day</label>
+        <label htmlFor="calcMinutesSlider">{fill(t.minutes, { minutes })}</label>
         <input
           type="range"
           id="calcMinutesSlider"
@@ -172,9 +176,7 @@ function PaceCalculator() {
       </div>
 
       <div className="form-field">
-        <label htmlFor="calcMonthsSlider">
-          Time horizon: {months} months ({days} days)
-        </label>
+        <label htmlFor="calcMonthsSlider">{fill(t.horizon, { months, days })}</label>
         <input
           type="range"
           id="calcMonthsSlider"
@@ -195,15 +197,13 @@ function PaceCalculator() {
         ))}
       </div>
 
-      <p className="mono-label mt-12">
-        Assumptions: fixed 3 new bricks/day (30-day months), mature = laid minus (3 × 21) when horizon &gt; 21
-        days; recall anchored to 1-model milestones.
-      </p>
+      <p className="mono-label mt-12">{t.assumptions}</p>
     </div>
   )
 }
 
 export default function ForgettingCurve() {
+  const t = useT().curve
   // Bumping this redraws the curve: on load, on the replay button, and
   // whenever the section scrolls back into view.
   const [playCount, setPlayCount] = useState(1)
@@ -211,15 +211,8 @@ export default function ForgettingCurve() {
 
   return (
     <Section id="problem" onEnter={replay}>
-      <SectionHeader
-        eyebrow="ACT // THE FORGETTING CURVE"
-        label="30-DAY RETENTION MODEL"
-        face="ಠ_ಠ"
-        title="Cramming feels productive on Sunday. By Day 30, most of it is gone."
-      >
-        In a typical Sunday cram dump,{' '}
-        <span className="key-u">most are fading within a week and mostly gone within a month</span>. Same words.
-        Different method.
+      <SectionHeader eyebrow={t.eyebrow} label={t.label} face="ಠ_ಠ" title={t.title}>
+        <Rich text={t.lead} />
       </SectionHeader>
 
       <div className="grid-2 mt-22">
