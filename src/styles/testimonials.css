@@ -6,7 +6,7 @@
 }
 
 @media (min-width: 768px) {
-  html[data-preview="desktop"] .marquee-wrapper {
+  .marquee-wrapper {
     display: block;
   }
 }
@@ -54,8 +54,8 @@
 }
 
 @media (min-width: 768px) {
-  html[data-preview="desktop"] .mobile-t-carousel,
-  html[data-preview="desktop"] .carousel-dots {
+  .mobile-t-carousel,
+  .carousel-dots {
     display: none;
   }
 }

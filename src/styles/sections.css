@@ -180,12 +180,5 @@
   font-weight: 700;
 }
 
-/* Nav: the Desktop/390px preview switch doesn't fit on, or make sense on, a real phone. */
-@media (max-width: 639px) {
-  html[data-preview="desktop"] .nav-preview-btn { display: none; }
-}
-/* Inside the 390px preview frame, hide the already-active 390px button so the bar fits. */
-html[data-preview="mobile"] .nav-preview-btn[aria-pressed="true"] { display: none; }
-
 /* Long crammed words (e.g. "perspicacious") may break rather than widen the card on tiny screens. */
 .specimen-item { overflow-wrap: anywhere; }

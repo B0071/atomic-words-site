@@ -34,11 +34,3 @@ table.mono-table th {
   .mobile-stack-cards { display: grid; gap: 12px; }
 }
 
-html[data-preview="mobile"] .desktop-table-wrap {
-  display: none !important;
-}
-
-html[data-preview="mobile"] .mobile-stack-cards {
-  display: grid !important;
-  gap: 12px;
-}

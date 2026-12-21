@@ -1,4 +1,4 @@
-/* Additive styles for Collocation Lab & accessible tooltips (both @media and html[data-preview]) */
+/* Additive styles for Collocation Lab & accessible tooltips */
 .aw-lab-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -7,13 +7,9 @@
 }
 
 @media (min-width: 768px) {
-  html[data-preview="desktop"] .aw-lab-grid {
+  .aw-lab-grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   }
-}
-
-html[data-preview="mobile"] .aw-lab-grid {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 .aw-chip-row {

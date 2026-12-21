@@ -8,7 +8,7 @@
 }
 
 @media (min-width: 768px) {
-  html[data-preview="desktop"] .grid-3 {
+  .grid-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -20,7 +20,7 @@
 }
 
 @media (min-width: 768px) {
-  html[data-preview="desktop"] .grid-2 {
+  .grid-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -55,7 +55,7 @@
 }
 
 @media (min-width: 768px) {
-  html[data-preview="desktop"] .pill-row {
+  .pill-row {
     flex-wrap: wrap;
     overflow-x: visible;
   }

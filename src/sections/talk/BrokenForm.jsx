@@ -2,14 +2,14 @@ import { useState } from 'react'
 import Ticket from '../../components/Ticket'
 import { useMockSubmit } from '../../hooks/useMockSubmit'
 
-const PAGES = ['Personas', 'Fit Check', 'Health X-Ray', 'Pricing', 'Comparison', '390px Preview', 'Shop']
+const PAGES = ['Personas', 'Fit Check', 'Health X-Ray', 'Pricing', 'Comparison', 'Shop']
 
-export default function BrokenForm({ preview }) {
+export default function BrokenForm() {
   const [what, setWhat] = useState('')
   const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [pending, submit] = useMockSubmit()
-  const [device] = useState(() => `${navigator.platform || 'Desktop'} · Browser (${preview})`)
+  const [device] = useState(() => `${navigator.platform || 'Desktop'} · Browser`)
 
   const handleSubmit = (e) => {
     e.preventDefault()
