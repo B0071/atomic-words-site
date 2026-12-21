@@ -2,6 +2,7 @@ import { useState } from 'react'
 import BrickLogo from '../components/BrickLogo'
 import LanguageSwitch from './LanguageSwitch'
 import { useT } from '../i18n/useI18n'
+import { botLinkProps } from '../links'
 
 // [href, key into the nav strings]
 const PRIMARY_LINKS = [
@@ -105,7 +106,7 @@ export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
               {MORE_LINKS_AFTER_SHOP.map(moreLink)}
             </div>
           </div>
-          <a href="#final-cta" className="btn-solid">
+          <a {...botLinkProps} className="btn-solid">
             {t.start}
           </a>
         </nav>
