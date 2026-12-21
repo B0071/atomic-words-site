@@ -54,49 +54,46 @@
 .persona-tab-name { display: block; font-size: 0.95rem; }
 .persona-tab-role { font-size: 12px; }
 .persona-tab-tag { display: block; }
-.persona-kicker { margin-bottom: 6px; }
-.persona-name { font-size: 1.35rem; }
+.persona-kicker { display: block; margin-bottom: 2px; }
+.persona-name { font-size: 1.2rem; line-height: 1.2; }
+.persona-tags { gap: 6px; margin-top: 6px; }
 .persona-quote {
-  margin: 24px 0 0;
-  padding: 2px 0 2px 16px;
+  margin: 14px 0 0;
+  padding: 0 0 0 12px;
   border-left: 3px solid var(--border);
   font-style: italic;
-  font-size: 1.1rem;
-  line-height: 1.45;
+  font-size: 1rem;
+  line-height: 1.4;
 }
-/* Each block of the profile gets its own breathing room and a hairline. */
+/* Profile blocks: a hairline and a little room, kept tight. */
 .persona-block {
-  margin-top: 24px;
-  padding-top: 20px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--border-soft);
 }
 .persona-list {
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   padding-left: 18px;
   display: grid;
-  gap: 8px;
+  gap: 3px;
 }
 .persona-helps {
-  margin: 12px 0 0;
+  margin: 6px 0 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 14px;
+  gap: 6px;
 }
-.persona-help-name {
-  display: block;
-  font-size: 0.95rem;
-}
-.persona-help-text {
-  display: block;
-  margin-top: 2px;
-}
+/* Feature name and its one-liner share a line. */
+.persona-help-name { font-size: 0.95rem; }
+.persona-help-text::before { content: " \2014  "; }
+.persona-result { margin: 8px 0 0; }
 .persona-not-ideal {
-  margin: 24px 0 0;
-  padding-top: 20px;
+  margin: 14px 0 0;
+  padding-top: 12px;
   border-top: 1px solid var(--border-soft);
 }
-.stay-put-verdict { margin-top: 24px; border-style: dashed; }
+.stay-put-verdict { margin-top: 14px; border-style: dashed; }
 
 /* Fit check */
 .word-test-grid { margin-top: 12px; gap: 8px; }

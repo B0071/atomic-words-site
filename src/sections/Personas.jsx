@@ -73,7 +73,7 @@ function BeforeAfter({ persona, mode, onModeChange }) {
         ))}
       </div>
 
-      <p className="mt-12 fw-700">{fill(t.result, persona)}</p>
+      <p className="persona-result fw-700">{fill(t.result, persona)}</p>
     </div>
   )
 }
@@ -135,12 +135,12 @@ function PersonaPanel({ persona, mode, onModeChange, stepper }) {
           <Portrait id={persona.id} label={fill(t.portrait, persona)} />
         </div>
         <div>
-          <span className="eyebrow-tag persona-kicker">{t.kicker}</span>
+          <span className="mono-label persona-kicker">{t.kicker}</span>
           <h3 className="persona-name">
             {persona.name}, {persona.age}
           </h3>
           <div className="muted-copy">{persona.role}</div>
-          <div className="row-wrap mt-6">
+          <div className="row-wrap persona-tags">
             <span className="eyebrow-tag">{persona.level}</span>
             <span className="eyebrow-tag">{fill(t.plan, persona)}</span>
           </div>
