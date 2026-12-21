@@ -1,0 +1,40 @@
+/* Pricing cards */
+.pricing-card {
+  border: 1px solid var(--border);
+  background: var(--bg-paper);
+  box-shadow: var(--shadow-hard);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.16s var(--ease-studio), box-shadow 0.16s var(--ease-studio);
+}
+
+.pricing-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hard-lg);
+}
+
+.pricing-card.believer-card {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}
+
+.pricing-card.believer-card h3,
+.pricing-card.believer-card .price-num {
+  color: var(--inv-fg);
+}
+
+.pricing-card.believer-card .btn-solid {
+  background: var(--bg-paper);
+  color: var(--ink-strong);
+  border-color: var(--bg-paper);
+}
+
+.price-num {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 8px 0 4px;
+}

@@ -1,0 +1,43 @@
+/* =========================================================================
+   09. HONEST FIT CHECK (INVERTED SECTION, INVERTED IN DARK MODE)
+   ========================================================================= */
+html[data-theme="dark"] .fit-check-section {
+  background: #ffffff;
+  color: #0b0b0b;
+}
+
+html[data-theme="dark"] .fit-check-section h1,
+html[data-theme="dark"] .fit-check-section h2,
+html[data-theme="dark"] .fit-check-section h3 {
+  color: #0b0b0b;
+}
+
+html[data-theme="dark"] .fit-check-section .eyebrow-tag {
+  border-color: #0b0b0b;
+  color: #0b0b0b;
+  background: #f2f2f2;
+}
+
+html[data-theme="dark"] .fit-check-section .card-box {
+  background: #fafafa;
+  color: #0b0b0b;
+  border-color: #0b0b0b;
+  box-shadow: 4px 4px 0px #0b0b0b;
+}
+
+.word-test-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-soft);
+  min-height: 44px;
+}
+
+.word-test-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ink-strong);
+  flex-shrink: 0;
+}

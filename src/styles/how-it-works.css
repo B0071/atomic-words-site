@@ -1,0 +1,84 @@
+/* =========================================================================
+   06. HOW IT WORKS & TRY ONE BRICK DEMO
+   ========================================================================= */
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 768px) {
+  html[data-preview="desktop"] .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  html[data-preview="desktop"] .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.step-icon-box {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface);
+  margin-bottom: 12px;
+}
+
+@keyframes gentlePulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.pulse-subtle {
+  animation: gentlePulse 2.6s ease-in-out infinite;
+}
+
+.pill-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+  flex-wrap: nowrap;
+}
+
+@media (min-width: 768px) {
+  html[data-preview="desktop"] .pill-row {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+.pill-tab {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--bg-paper);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.pill-tab[aria-selected="true"],
+.pill-tab.active {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}

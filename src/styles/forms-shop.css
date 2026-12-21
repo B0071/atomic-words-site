@@ -1,0 +1,81 @@
+/* Forms & Shop Drawer */
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-field label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.form-field input[type="text"],
+.form-field input[type="email"],
+.form-field input[type="url"],
+.form-field input[type="number"],
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--bg-paper);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.field-error {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-strong);
+  font-weight: 700;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(380px, 100vw);
+  background: var(--bg-paper);
+  border-left: 2px solid var(--border);
+  box-shadow: var(--shadow-hard-lg);
+  z-index: 95;
+  padding: 20px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+.cart-drawer.open {
+  display: flex;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  background: var(--bg-paper);
+  margin-bottom: 10px;
+}
+
+.faq-trigger {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.faq-body {
+  padding: 0 16px 14px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.95rem;
+}

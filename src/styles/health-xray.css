@@ -1,0 +1,79 @@
+/* =========================================================================
+   10. HEALTH X-RAY, PRICING, TESTIMONIALS, COMPARISON & SHOP
+   ========================================================================= */
+.xray-card {
+  position: relative;
+  border: 1px solid var(--border);
+  background: var(--bg-paper);
+  box-shadow: var(--shadow-hard);
+  padding: 18px;
+}
+
+.xray-locked-overlay {
+  position: relative;
+}
+
+.xray-blurred-body {
+  filter: blur(5px);
+  user-select: none;
+  pointer-events: none;
+}
+
+.xray-lock-banner {
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  padding: 14px;
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--border);
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+.legend-swatch.filled {
+  background: var(--ink-strong);
+}
+
+.legend-swatch.hollow {
+  background: transparent;
+}
+
+.d-btn-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.d-btn {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--bg-surface);
+}
+
+.d-btn.active {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}

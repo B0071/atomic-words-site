@@ -1,0 +1,43 @@
+/* =========================================================================
+   07. SPOKEN GAP (SUPERCAR VS JALOPY) & MOTION
+   ========================================================================= */
+.gap-card {
+  border: 1px solid var(--border);
+  background: var(--bg-paper);
+  box-shadow: var(--shadow-hard);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vehicle-stage {
+  width: 100%;
+  height: 170px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+@keyframes speedStreak {
+  0% { transform: translateX(18px); opacity: 0.2; }
+  50% { opacity: 0.85; }
+  100% { transform: translateX(-22px); opacity: 0.2; }
+}
+
+@keyframes smokeDrift {
+  0% { transform: translate(0, 0) scale(0.9); opacity: 0.65; }
+  100% { transform: translate(12px, -16px) scale(1.25); opacity: 0.1; }
+}
+
+.speed-line {
+  animation: speedStreak 1.8s linear infinite;
+}
+
+.smoke-puff {
+  animation: smokeDrift 2.4s ease-out infinite;
+}

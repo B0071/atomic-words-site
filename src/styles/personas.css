@@ -1,0 +1,150 @@
+/* =========================================================================
+   08. PERSONAS SECTION ("ACT // IS IT FOR YOU?")
+   ========================================================================= */
+.persona-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  html[data-preview="desktop"] .persona-layout {
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+  }
+}
+
+.persona-tablist {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+}
+
+@media (min-width: 860px) {
+  html[data-preview="desktop"] .persona-tablist {
+    flex-direction: column;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+}
+
+.persona-tab-btn {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  min-height: 68px;
+  border: 1px solid var(--border);
+  background: var(--bg-paper);
+  color: var(--ink);
+  text-align: left;
+  transition: background-color 0.15s var(--ease-studio), color 0.15s var(--ease-studio);
+}
+
+@media (min-width: 860px) {
+  html[data-preview="desktop"] .persona-tab-btn {
+    width: 100%;
+  }
+}
+
+.persona-tab-btn.stay-put {
+  border-style: dashed;
+}
+
+.persona-tab-btn[aria-selected="true"] {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+}
+
+.persona-tab-btn[aria-selected="true"] .persona-tag-line {
+  color: var(--inv-muted);
+}
+
+.persona-thumb-wrap {
+  width: 44px;
+  height: 56px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.persona-role-meta {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  html[data-preview="desktop"] .persona-role-meta {
+    display: block;
+  }
+}
+
+.persona-tag-line {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.persona-panel {
+  transition: opacity 0.2s var(--ease-studio);
+}
+
+.persona-panel.fading {
+  opacity: 0.25;
+}
+
+.persona-portrait-frame {
+  width: 96px;
+  height: 128px;
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+html[data-theme="dark"] .portrait-halftone {
+  filter: invert(1) contrast(1.1);
+}
+
+.metrics-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (min-width: 640px) {
+  html[data-preview="desktop"] .metrics-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.metric-box {
+  border: 1px solid var(--border);
+  padding: 10px;
+  background: var(--bg-surface);
+}
+
+.metric-box.before-state {
+  opacity: 0.72;
+  text-decoration: line-through;
+}
+
+.metric-box.before-state .metric-val {
+  color: var(--ink-subtle);
+}
+
+.metric-val {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-top: 4px;
+}
