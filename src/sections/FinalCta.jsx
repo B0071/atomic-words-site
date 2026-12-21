@@ -1,61 +1,6 @@
-import { useState } from 'react'
 import Section from '../components/Section'
-import { isEmail } from '../hooks/validation'
-import { fill } from '../i18n/format'
 import { useT } from '../i18n/useI18n'
-
-function SignupForm() {
-  const t = useT().final
-  const [email, setEmail] = useState('')
-  const [word, setWord] = useState('')
-  const [error, setError] = useState(false)
-  const [successFor, setSuccessFor] = useState('')
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    const trimmed = email.trim()
-    if (!isEmail(trimmed)) {
-      setError(true)
-      return
-    }
-    setError(false)
-    setSuccessFor(trimmed)
-  }
-
-  return (
-    <form className="mt-12" noValidate onSubmit={handleSubmit}>
-      <div className="form-field">
-        <label htmlFor="finalEmailInput">{t.email}</label>
-        <input
-          type="email"
-          id="finalEmailInput"
-          required
-          placeholder={t.emailPlaceholder}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <span className="field-error">{error && t.errEmail}</span>
-      </div>
-      <div className="form-field">
-        <label htmlFor="finalWordInput">{t.word}</label>
-        <input
-          type="text"
-          id="finalWordInput"
-          placeholder={t.wordPlaceholder}
-          value={word}
-          onChange={(e) => setWord(e.target.value)}
-        />
-      </div>
-      <button type="submit" className="btn-solid">
-        {t.submit}
-      </button>
-      <p className="mono-label mt-8">{t.upgrade}</p>
-      <div aria-live="polite" className="fw-700 mt-8">
-        {successFor && fill(t.done, { email: successFor })}
-      </div>
-    </form>
-  )
-}
+import { botLinkProps } from '../links'
 
 export default function FinalCta() {
   const t = useT().final
@@ -71,7 +16,11 @@ export default function FinalCta() {
         <div className="card-box">
           <span className="mono-label">{t.stepLabel}</span>
           <h3 className="mt-6">{t.stepTitle}</h3>
-          <SignupForm />
+          <p className="muted-copy mt-12">{t.stepBody}</p>
+          <a {...botLinkProps} className="btn-solid mt-12">
+            {t.open}
+          </a>
+          <p className="mono-label mt-8">{t.upgrade}</p>
         </div>
 
         <div className="card-box">

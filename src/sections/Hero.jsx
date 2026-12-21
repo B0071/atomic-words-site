@@ -4,6 +4,7 @@ import { Face } from '../components/SectionHeader'
 import Rich from '../components/Rich'
 import { specimenWords } from '../data/hero'
 import { useT } from '../i18n/useI18n'
+import { botLinkProps } from '../links'
 
 const FADE_START_MS = 120
 const FADE_STEP_MS = 55
@@ -48,7 +49,7 @@ export default function Hero() {
           </p>
 
           <div className="hero-actions">
-            <a href="#final-cta" className="btn-solid">
+            <a {...botLinkProps} className="btn-solid">
               {t.ctaPrimary}
             </a>
             <a href="#health-xray" className="btn-outline">

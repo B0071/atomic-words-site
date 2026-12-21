@@ -2,6 +2,7 @@ import { useState } from 'react'
 import BrickLogo from '../components/BrickLogo'
 import LanguageSwitch from './LanguageSwitch'
 import { useT } from '../i18n/useI18n'
+import { botLinkProps } from '../links'
 
 // [href, key into the nav strings]
 const PRIMARY_LINKS = [
@@ -105,22 +106,26 @@ export default function SiteNav({ theme, onToggleTheme, onOpenShop }) {
               {MORE_LINKS_AFTER_SHOP.map(moreLink)}
             </div>
           </div>
-          <a href="#final-cta" className="btn-solid">
+          <a {...botLinkProps} className="btn-solid">
             {t.start}
           </a>
         </nav>
 
         <div className="nav-controls">
+          {/* On/off switch: on = dark mode. */}
           <button
             type="button"
-            className="btn-pill"
-            aria-pressed={theme === 'dark'}
-            aria-label={t.themeToggle}
+            role="switch"
+            className="theme-switch"
+            aria-checked={theme === 'dark'}
+            aria-label={t.darkMode}
             onClick={onToggleTheme}
           >
-            <span className="theme-label">{theme === 'dark' ? t.light : t.dark}</span>
-            <span className="theme-icon" aria-hidden="true">
-              {theme === 'dark' ? '☀' : '☾'}
+            <span className="theme-switch-label" aria-hidden="true">
+              {t.dark}
+            </span>
+            <span className="theme-switch-track" aria-hidden="true">
+              <span className="theme-switch-knob" />
             </span>
           </button>
           <LanguageSwitch />
