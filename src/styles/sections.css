@@ -22,15 +22,6 @@
   font-family: var(--font-mono);
   font-size: 12px;
 }
-.footer-lang {
-  min-height: 40px;
-  padding: 4px 8px;
-  border: 1px solid var(--border);
-  background: var(--bg-paper);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
 .sticky-cta-label { color: var(--ink-strong); font-weight: 700; }
 
 /* Hero specimen card */

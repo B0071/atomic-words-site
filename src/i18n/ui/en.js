@@ -11,7 +11,6 @@ export default {
 
   lang: {
     label: 'Language',
-    footerLabel: 'LANG:',
   },
 
   nav: {

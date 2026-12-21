@@ -1,5 +1,4 @@
-import { LANGUAGES } from '../i18n/languages'
-import { useLanguage, useT } from '../i18n/useI18n'
+import { useT } from '../i18n/useI18n'
 
 const LINKS = [
   ['#faq', 'privacy'],
@@ -10,7 +9,6 @@ const LINKS = [
 ]
 
 export default function Footer() {
-  const { lang, setLang } = useLanguage()
   const t = useT()
 
   return (
@@ -25,19 +23,6 @@ export default function Footer() {
                 {t.footer[key]}
               </a>
             ))}
-          </div>
-
-          <div className="row">
-            <label htmlFor="footerLangSelect" className="mono-label">
-              {t.lang.footerLabel}
-            </label>
-            <select id="footerLangSelect" className="footer-lang" value={lang} onChange={(e) => setLang(e.target.value)}>
-              {LANGUAGES.map((l) => (
-                <option key={l.code} value={l.code}>
-                  {l.short} · {l.name}
-                </option>
-              ))}
-            </select>
           </div>
         </div>
       </div>
