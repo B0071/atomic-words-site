@@ -99,7 +99,18 @@
 .mono-label.quiz-dot.done { background: var(--inv-bg); color: var(--inv-fg); }
 
 /* Health X-Ray */
-.xray-inspect-btn { width: 100%; justify-content: space-between; }
+/* The summary is long: let it wrap instead of stretching the card past its column. */
+.xray-inspect-btn {
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+  white-space: normal;
+  text-align: left;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  line-height: 1.4;
+}
+.xray-inspect-btn > span:last-child { flex-shrink: 0; }
 .xray-tip-text { margin: 4px 0 0; font-size: 0.9rem; }
 
 /* Pricing */
@@ -168,3 +179,13 @@
   font-family: var(--font-mono);
   font-weight: 700;
 }
+
+/* Nav: the Desktop/390px preview switch doesn't fit on, or make sense on, a real phone. */
+@media (max-width: 639px) {
+  html[data-preview="desktop"] .nav-preview-btn { display: none; }
+}
+/* Inside the 390px preview frame, hide the already-active 390px button so the bar fits. */
+html[data-preview="mobile"] .nav-preview-btn[aria-pressed="true"] { display: none; }
+
+/* Long crammed words (e.g. "perspicacious") may break rather than widen the card on tiny screens. */
+.specimen-item { overflow-wrap: anywhere; }

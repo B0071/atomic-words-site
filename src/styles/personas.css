@@ -3,14 +3,14 @@
    ========================================================================= */
 .persona-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
 
 @media (min-width: 860px) {
   html[data-preview="desktop"] .persona-layout {
-    grid-template-columns: 320px 1fr;
+    grid-template-columns: 320px minmax(0, 1fr);
     gap: 24px;
   }
 }
@@ -116,14 +116,14 @@ html[data-theme="dark"] .portrait-halftone {
 
 .metrics-4 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-top: 12px;
 }
 
 @media (min-width: 640px) {
   html[data-preview="desktop"] .metrics-4 {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

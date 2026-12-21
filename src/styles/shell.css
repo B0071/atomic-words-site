@@ -313,7 +313,8 @@ html[data-preview="mobile"] .viewport-frame {
   text-transform: uppercase;
 }
 
-@media (min-width: 960px) {
+/* The full link row needs ~1110px; below that the hamburger menu takes over. */
+@media (min-width: 1120px) {
   html[data-preview="desktop"] .nav-links {
     display: flex;
   }
