@@ -12,19 +12,19 @@ export const personas = [
     stayPut: false,
     quote: "Oʻqiganimda soʻzni bilaman. Imtihonda esa u yoʻqoladi.",
     problems: [
-      "Haftasiga ~40 ta yangi soʻzni daftarga yozadi, lekin oraliqli takrorlamaydi.",
-      "Nutqi toʻxtab qolgan, chunki 'good' va 'very important' ni takrorlayveradi.",
-      "Eslash uzoq choʻzilganda vaqtli savollarda vahimaga tushadi."
+      "Haftasiga ~40 ta soʻz yodlaydi. Takrorlamaydi.",
+      "'good' va 'very important'ni takrorlayveradi.",
+      "Vaqt cheklangan savolda soʻz topolmay qotib qoladi."
     ],
     helps: [
-      { feature: "Bitta gʻisht saqlash", text: "40 soʻzlik roʻyxatlar oʻrniga bitta aniq soʻzni tabiiy birikmasi bilan saqlaydi." },
-      { feature: "Vaqtli eslash mashqlari", text: "Yengil vaqt bosimi ostida tez ogʻzaki eslashni mashq qiladi." },
-      { feature: "Yuklama prognozi", text: "Takrorlar yuklamasini tekislaydi, imtihon haftasi koʻchkiga aylanmaydi." }
+      { feature: "Bitta gʻisht saqlash", text: "Bitta soʻz va uning tabiiy jufti. 40 talik roʻyxatlarsiz." },
+      { feature: "Vaqtli eslash mashqlari", text: "Yengil vaqt bosimi ostida tez ogʻzaki eslash." },
+      { feature: "Yuklama prognozi", text: "Takrorlashni taqsimlaydi, imtihon haftasi tinch oʻtadi." }
     ],
     before: { saved: 400, used: 44, recall: 11, timeMin: 45 },
     after: { laid: 270, mature: 207, recall: 84, timeMin: 15 },
     result: "Part 2 javoblarida toʻxtab qolmaydigan boʻldi.",
-    notIdealIf: "Imtihoningiz keyingi haftada; unda bosib yodlash toʻgʻri vosita."
+    notIdealIf: "Imtihoningiz keyingi haftada. Unda bosib yodlash toʻgʻri tanlov."
   },
   {
     id: "marcus",
@@ -37,14 +37,14 @@ export const personas = [
     stayPut: false,
     quote: "Yozishda yaxshiman. Qoʻngʻiroqlarda esa hamma narsaga 'big problem' deyman.",
     problems: [
-      "Maqolalardagi soʻzlarni qaydlar ilovasiga saqlaydi va hech qachon takrorlamaydi.",
-      "Jonli uchrashuvlarda murosalarni tushuntirmoqchi boʻlganda qotib qoladi.",
-      "Suhbat bosimi ostida oddiy soʻzlarga qaytadi."
+      "Maqolalardan soʻz saqlaydi. Takrorlamaydi.",
+      "Yigʻilishlarda murosani tushuntirishda qotib qoladi.",
+      "Bosim ostida oddiy soʻzlarga qaytadi."
     ],
     helps: [
-      { feature: "Bitta gʻisht saqlash", text: "Texnik matnlardan ortiqcha formatlashsiz 12 soniyada saqlash." },
-      { feature: "Yuklama prognozi", text: "Oraliqli takrorlarni oldindan maʼlum 10 daqiqalik vaqtlarga joylaydi." },
-      { feature: "Soʻz oilalari", text: "Oʻzlashtirilgandan soʻng moslashuvchan ifoda uchun bogʻliq shakllarni ochadi." }
+      { feature: "Bitta gʻisht saqlash", text: "Texnik matndan soʻzni 12 soniyada saqlang." },
+      { feature: "Yuklama prognozi", text: "Takrorlash barqaror 10 daqiqalik vaqtga sigʻadi." },
+      { feature: "Soʻz oilalari", text: "Soʻz oʻzlashtirilgach, uning shakllari ochiladi." }
     ],
     before: { saved: 120, used: 18, recall: 18, timeMin: 25 },
     after: { laid: 180, mature: 138, recall: 81, timeMin: 10 },
@@ -62,19 +62,19 @@ export const personas = [
     stayPut: false,
     quote: "Insholarimda oʻsha yigirmata soʻz. Professorim buni payqadi.",
     problems: [
-      "Akademik soʻzlar roʻyxatini belgilaydi, lekin ularga qaytmaydi.",
-      "Kurs ishlarida bir xil iboralar takrorlanadi.",
-      "Akademik atamalar yodda qolyaptimi — tizimli fikr-mulohaza yoʻq."
+      "Akademik soʻzlar roʻyxatini belgilaydi. Qaytib koʻrmaydi.",
+      "Har bir qoralamada bir xil iboralar.",
+      "Qaysi atamalar esda qolayotganini bilmaydi."
     ],
     helps: [
-      { feature: "Atomic Essays", text: "Birikmalar boʻyicha fikr-mulohaza bilan 150 soʻzlik mini-insholar." },
-      { feature: "Health X-Ray", text: "CEFR darajalari qamrovi X-Ray tugallanmagan darajalarni koʻrsatadi." },
-      { feature: "Yuklama prognozi", text: "Takror qarzi haqidagi ogohlantirishlar muddat oldidan toʻplanishning oldini oladi." }
+      { feature: "Atomic Essays", text: "150 soʻzlik mini insholar, soʻz juftlari boʻyicha izoh bilan." },
+      { feature: "Health X-Ray", text: "Qaysi CEFR darajalari tugallanmaganini koʻrsatadi." },
+      { feature: "Yuklama prognozi", text: "Muddat oldidan takrorlash toʻplanib qolsa, ogohlantiradi." }
     ],
     before: { saved: 600, used: 52, recall: 15, timeMin: 35 },
     after: { laid: 360, mature: 276, recall: 82, timeMin: 15 },
     result: "Insholaridagi soʻz boyligi sezilarli kengaydi.",
-    notIdealIf: "Sizga bitta topshiriq uchun bir martalik soʻzlar roʻyxati kerak, xolos."
+    notIdealIf: "Sizga bitta topshiriq uchun soʻzlar roʻyxati kerak, xolos."
   },
   {
     id: "kenji",
@@ -87,19 +87,19 @@ export const personas = [
     stayPut: false,
     quote: "4 000 ta kartochkam bor edi, 1 100 tasi navbatda. Ikki marta tashlab ketdim.",
     problems: [
-      "Kechiktirilgan 1 100 ta kartochka koʻchkisi undan qochishga majbur qiladi.",
-      "Kartochkalarni formatlash va sozlash soatlab vaqt oladi.",
-      "Qaysi soʻzlar rostdan muhimligi haqida aniq signal yoʻq."
+      "1 100 ta kartochka muddati oʻtgan. Ilovani ochmay qoʻydi.",
+      "Kartochkalarni bezashga soatlab vaqt ketadi.",
+      "Qaysi soʻzlar muhimligi nomaʼlum."
     ],
     helps: [
-      { feature: "Import konsyerji", text: "Faqat eng qiyin 300 ta soʻzni olib keldi, 90 kun davomida kuniga ~4,3 tadan." },
-      { feature: "Yuklama prognozi", text: "Kunlik takrorlarni kuniga 40 tadan oshirmaydi." },
-      { feature: "Health X-Ray", text: "Pishgan va kechiktirilgan kartochkalarni jadvallarsiz kuzatadi." }
+      { feature: "Import konsyerji", text: "Faqat eng qiyin 300 ta soʻzini koʻchirdi: 90 kun davomida kuniga ~4 ta." },
+      { feature: "Yuklama prognozi", text: "Kunlik takrorlashni 40 tadan oshirmaydi." },
+      { feature: "Health X-Ray", text: "Yetilgan va muddati oʻtgan soʻzlarni koʻrsatadi. Jadvalsiz." }
     ],
     before: { saved: 4000, used: 320, recall: 19, timeMin: 50 },
     after: { laid: 390, mature: 327, recall: 86, timeMin: 12 },
     result: "Qarz yoʻqoldi. Takrorlarni tugatsa boʻladi.",
-    notIdealIf: "Anki tizimingiz allaqachon ishlayapti va uni har kuni takrorlaysiz."
+    notIdealIf: "Anki tizimingiz ishlayapti va har kuni takrorlaysiz."
   },
   {
     id: "sofia",
@@ -112,19 +112,19 @@ export const personas = [
     stayPut: false,
     quote: "400 kunlik streak, lekin uchrashuvda hamon bitta nozik fikr ayta olmayman.",
     problems: [
-      "Streakka asoslangan mashgʻulotlar qisqa, tanish gaplar atrofida aylanadi.",
-      "Ish joyidagi nozik ifodalar uchun C1 soʻz boyligi sayoz.",
-      "Mulohazali norozilikni ravon ifodalashda qiynaladi."
+      "Streak uchun qisqa, tanish gaplar atrofida aylanadi.",
+      "Ishdagi nozik farqlar uchun C1 soʻzlari yetmaydi.",
+      "Xotirjam va ravon eʼtiroz bildirish qiyin."
     ],
     helps: [
-      { feature: "Bitta gʻisht saqlash", text: "Har biri bitta keng tarqalgan birikma bilan C1 gʻishtlarini quradi." },
-      { feature: "Vaqtli eslash mashqlari", text: "Ogʻzaki topshiriqlar real vaqtda gap tuzishni mashq qildiradi." },
-      { feature: "Soʻz oilalari", text: "Asosiy gʻishtlar mustahkamlangach, aniqlikni oshiradi." }
+      { feature: "Bitta gʻisht saqlash", text: "C1 soʻzlari, har biri bitta koʻp ishlatiladigan jufti bilan." },
+      { feature: "Vaqtli eslash mashqlari", text: "Ogʻzaki topshiriqlar gapni jonli tuzishni mashq qildiradi." },
+      { feature: "Soʻz oilalari", text: "Asosiy soʻzlar mustahkamlangach, aniqlik qoʻshadi." }
     ],
     before: { saved: 90, used: 9, recall: 20, timeMin: 20 },
     after: { laid: 270, mature: 207, recall: 83, timeMin: 15 },
     result: "Ingliz tilida nozik norozilikni xotirjam bildirdi.",
-    notIdealIf: "Darajangiz B1 dan past va sizga tizimli grammatika darslari kerak."
+    notIdealIf: "Darajangiz B1 dan past, avval grammatika kerak."
   },
   {
     id: "ravi",
@@ -137,14 +137,14 @@ export const personas = [
     stayPut: false,
     quote: "Navbat topshirishda bitta notoʻgʻri soʻz notoʻgʻri harakatga olib kelishi mumkin.",
     problems: [
-      "Chop etilgan iboralar varaqlari yetarlicha uzoq yodda qolmaydi.",
-      "Notoʻgʻri eshitilish yoki tushunilishdan xavotirlanadi.",
-      "Har kungi ish uchun ishonchli iboralar kerak."
+      "Bosma iboralar tez unutiladi.",
+      "Notoʻgʻri eshitilishdan xavotirda.",
+      "Har kungi ishonchli ish iboralari kerak."
     ],
     helps: [
-      { feature: "Bitta gʻisht saqlash", text: "Aniq ish joyi birikmalariga birma-bir eʼtibor qaratadi." },
-      { feature: "Vaqtli eslash mashqlari", text: "Navbat topshirishga oʻxshash maʼlumotlar uchun xotirjam eslashni mashq qiladi." },
-      { feature: "Health X-Ray", text: "Yangi atamalarga oʻtishdan oldin eslash barqarorligini aniq koʻrsatadi." }
+      { feature: "Bitta gʻisht saqlash", text: "Aniq ish soʻz juftlari, bittadan." },
+      { feature: "Vaqtli eslash mashqlari", text: "Smena topshirish uchun xotirjam eslashni mashq qiladi." },
+      { feature: "Health X-Ray", text: "Yangisini qoʻshishdan oldin soʻz mustahkamligini koʻrsatadi." }
     ],
     before: { saved: 150, used: 21, recall: 14, timeMin: 30 },
     after: { laid: 270, mature: 207, recall: 84, timeMin: 15 },
@@ -162,14 +162,14 @@ export const personas = [
     stayPut: true,
     quote: "Ankini har kuni qilaman. Yangi soʻzlarni ishda ishlataman.",
     problems: [
-      "Buzilgan odat yoʻq: har kuni takrorlaydi va kerakli soʻzlarni real nutqda ishlatadi.",
-      "Shaxsiy tizimida allaqachon ~90% eslab qolishga ega.",
-      "Vositani almashtirish haqiqiy muammoni hal qilmasdan vaqt oladi."
+      "Har kuni takrorlaydi va soʻzlarni ishda ishlatadi.",
+      "Eslash darajasi allaqachon ~90%.",
+      "Almashtirish vaqt oladi va hech narsani tuzatmaydi."
     ],
     helps: [
-      { feature: "Health X-Ray", text: "Agar ikkinchi tashxis koʻrinishi kerak boʻlsa ham, avval hozirgi tartibingizni saqlang." },
-      { feature: "Soʻz oilalari", text: "Keyinchalik ilhom uchun ixtiyoriy — ishlayotgan tartibni buzishga sabab emas." },
-      { feature: "Yuklama prognozi", text: "Faqat hozirgi navbatingiz toʻplana boshlasa foydali." }
+      { feature: "Health X-Ray", text: "Ikkinchi nuqtai nazar kerakmi? Avval oʻz jarayoningizni saqlang." },
+      { feature: "Soʻz oilalari", text: "Keyinroq, gʻoya uchun. Ishlayotgan odatni buzishga sabab emas." },
+      { feature: "Yuklama prognozi", text: "Navbat oʻsa boshlasagina foydali." }
     ],
     before: null,
     after: null,
