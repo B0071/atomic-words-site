@@ -541,6 +541,7 @@ export default {
     pageLead: 'Short lessons on English words, collocations and how to make them stick. Every post from our Telegram channel, newest first.',
     back: '← Back to Atomic Words',
     follow: 'Follow the channel on Telegram\u00a0→',
+    openImage: 'Open the picture full size',
     onTelegram: 'Open on Telegram\u00a0→',
     loading: 'Loading tips…',
     error: 'Tips couldn’t be loaded right now. Please try again later.',

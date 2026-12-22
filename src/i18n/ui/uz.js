@@ -540,6 +540,7 @@ export default {
     pageLead: 'Inglizcha soʻzlar, kollokatsiyalar va ularni qanday eslab qolish haqida qisqa darslar. Telegram kanalimizdagi barcha postlar, eng yangisi birinchi.',
     back: '← Atomic Words sahifasiga qaytish',
     follow: 'Telegram kanaliga obuna boʻling\u00a0→',
+    openImage: 'Rasmni toʻliq oʻlchamda ochish',
     onTelegram: 'Telegramda ochish\u00a0→',
     loading: 'Maslahatlar yuklanmoqda…',
     error: 'Maslahatlarni hozir yuklab boʻlmadi. Birozdan keyin qayta urinib koʻring.',
