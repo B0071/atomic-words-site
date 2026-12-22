@@ -5,6 +5,8 @@ import ThemeSwitch from './ThemeSwitch'
 import { useT } from '../i18n/useI18n'
 import { botLinkProps } from '../links'
 
+const TIPS_PAGE = `${import.meta.env.BASE_URL}tips/`
+
 // [href, key into the nav strings]
 const PRIMARY_LINKS = [
   ['#problem', 'problem'],
@@ -23,6 +25,7 @@ const MORE_LINKS_BEFORE_SHOP = [
   ['#merch-teaser', 'merch'],
 ]
 const MORE_LINKS_AFTER_SHOP = [
+  [TIPS_PAGE, 'tips'],
   ['#talk-to-us', 'talk'],
   ['#faq', 'faq'],
 ]
@@ -41,6 +44,7 @@ const DRAWER_LINKS_BEFORE_SHOP = [
   ['#merch-teaser', 'merchTeaser'],
 ]
 const DRAWER_LINKS_AFTER_SHOP = [
+  [TIPS_PAGE, 'tips'],
   ['#talk-to-us', 'talkDrawer'],
   ['#faq', 'faq'],
   ['#final-cta', 'startFree'],

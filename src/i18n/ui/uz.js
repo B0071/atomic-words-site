@@ -31,6 +31,7 @@ export default {
     openShop: 'Merch doʻkonini ochish',
     talk: 'Biz bilan bogʻlaning',
     talkDrawer: 'Biz bilan bogʻlaning',
+    tips: 'Maslahatlar',
     faq: 'Savollar',
     start: 'Boshlash',
     startFree: 'Bepul boshlash\u00a0→',
@@ -527,6 +528,22 @@ export default {
     founderRole: 'Atomic Words yaratuvchisi',
     founderNote:
       'Ilgari ulkan soʻzlar roʻyxatlarini yuritardim, lekin kimdir ingliz tilida toʻgʻridan-toʻgʻri savol berganda baribir qotib qolardim. Bir vaqtda bitta gʻisht — unutilishidan oldin takrorlangan — tayyorlanishim va gapirishimni oʻzgartirdi.',
+  },
+
+  tips: {
+    eyebrow: 'MASLAHATLAR // KANALDAN',
+    label: 'HAR POSTDA BITTA FIKR',
+    stripTitle: 'Telegram kanalimizdagi soʻnggi maslahatlar.',
+    all: 'Barcha maslahatlar\u00a0→',
+    pageTitle: 'Maslahatlar — Atomic Words',
+    pageHeading: 'Maslahatlar',
+    pageLead: 'Inglizcha soʻzlar, kollokatsiyalar va ularni qanday eslab qolish haqida qisqa darslar. Telegram kanalimizdagi barcha postlar, eng yangisi birinchi.',
+    back: '← Atomic Words sahifasiga qaytish',
+    follow: 'Telegram kanaliga obuna boʻling\u00a0→',
+    onTelegram: 'Telegramda ochish\u00a0→',
+    loading: 'Maslahatlar yuklanmoqda…',
+    error: 'Maslahatlarni hozir yuklab boʻlmadi. Birozdan keyin qayta urinib koʻring.',
+    empty: 'Hozircha maslahatlar yoʻq. Birinchisi tez orada chiqadi.',
   },
 
   shop: {
