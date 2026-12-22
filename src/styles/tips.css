@@ -1,0 +1,89 @@
+/* Tips: the "Latest tips" strip on the landing page and the /tips/ page. */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .tips-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tip-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tip-title {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tip-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tip-title a:hover,
+.tip-title a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tip-body {
+  margin: 0;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.tip-card--compact .tip-body {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tip-source {
+  align-self: flex-start;
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+.tips-all {
+  display: inline-flex;
+}
+
+.tips-page .tips-heading {
+  margin: 0 0 8px;
+}
+
+.tips-back {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.tips-list {
+  display: grid;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.tips-list .tip-card {
+  scroll-margin-top: 90px;
+}
+
+.tips-start {
+  min-height: 34px;
+}
+
+@media (max-width: 520px) {
+  .tips-start {
+    display: none;
+  }
+}

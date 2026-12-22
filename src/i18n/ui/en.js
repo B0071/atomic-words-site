@@ -32,6 +32,7 @@ export default {
     openShop: 'Open Merch Shop',
     talk: 'Talk To Us',
     talkDrawer: 'Talk To Us',
+    tips: 'Tips',
     faq: 'FAQ',
     start: 'Start',
     startFree: 'Start Free\u00a0→',
@@ -528,6 +529,22 @@ export default {
     founderRole: 'Builder, Atomic Words',
     founderNote:
       'I used to keep massive vocabulary lists and still freeze when someone asked a direct question in English. One brick at a time—reviewed before it slips—changed how I prepare and speak.',
+  },
+
+  tips: {
+    eyebrow: 'TIPS // FROM THE CHANNEL',
+    label: 'ONE IDEA PER POST',
+    stripTitle: 'Latest tips from our Telegram channel.',
+    all: 'All tips\u00a0→',
+    pageTitle: 'Tips — Atomic Words',
+    pageHeading: 'Tips',
+    pageLead: 'Short lessons on English words, collocations and how to make them stick. Every post from our Telegram channel, newest first.',
+    back: '← Back to Atomic Words',
+    follow: 'Follow the channel on Telegram\u00a0→',
+    onTelegram: 'Open on Telegram\u00a0→',
+    loading: 'Loading tips…',
+    error: 'Tips couldn’t be loaded right now. Please try again later.',
+    empty: 'No tips yet. The first one is on its way.',
   },
 
   shop: {

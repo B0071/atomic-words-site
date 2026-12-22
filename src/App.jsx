@@ -10,6 +10,7 @@ import ForgettingCurve from './sections/ForgettingCurve'
 import SpokenGap from './sections/SpokenGap'
 import WhyABrick from './sections/WhyABrick'
 import CollocationLab from './sections/CollocationLab'
+import LatestTips from './sections/LatestTips'
 import Personas from './sections/Personas'
 import FitCheck from './sections/FitCheck'
 import HealthXray from './sections/HealthXray'
@@ -73,6 +74,7 @@ export default function App() {
         <SpokenGap />
         <WhyABrick />
         <CollocationLab />
+        <LatestTips />
         <Personas />
         <FitCheck />
         <HealthXray />
