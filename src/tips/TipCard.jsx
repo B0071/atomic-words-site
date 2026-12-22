@@ -15,7 +15,16 @@ export default function TipCard({ tip, compact = false, href }) {
   const t = useT().tips
   return (
     <article className={`card-box tip-card${compact ? ' tip-card--compact' : ''}`} id={compact ? undefined : tipAnchor(tip.id)}>
-      {tip.image && <img className="tip-image" src={tip.image} alt="" loading="lazy" decoding="async" />}
+      {tip.image &&
+        (compact ? (
+          <img className="tip-image" src={tip.image} alt="" loading="lazy" decoding="async" />
+        ) : (
+          // Full-size picture in a new tab; on the page it stays a thumbnail.
+          <a className="tip-image-link" href={tip.image} target="_blank" rel="noopener noreferrer" aria-label={t.openImage}>
+            <img className="tip-image" src={tip.image} alt="" loading="lazy" decoding="async" />
+          </a>
+        ))}
+      <div className="tip-content">
       <div className="mono-label tip-date">
         <TipDate date={tip.date} />
       </div>
@@ -31,6 +40,7 @@ export default function TipCard({ tip, compact = false, href }) {
           {t.onTelegram}
         </a>
       )}
+      </div>
     </article>
   )
 }
