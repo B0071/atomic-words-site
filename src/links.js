@@ -5,7 +5,7 @@ export const BOT_URL = 'https://t.me/atomic_words_bot'
 export const botLinkProps = { href: BOT_URL, target: '_blank', rel: 'noopener noreferrer' }
 
 // Tips feed: the Tips posts from the Telegram channel, as JSON.
-// Shape: { "tips": [{ "id", "date" (ISO), "title"?, "text", "url"?, "lang"? }] }
+// Shape: { "tips": [{ "id", "date" (ISO), "title"?, "html" (Telegram caption) or "text", "url"?, "image"?, "lang"? }] }
 // Until the app publishes its own feed, the site reads public/tips.json.
 // Set VITE_TIPS_FEED_URL at build time to point it at the app's feed.
 export const TIPS_FEED_URL = import.meta.env.VITE_TIPS_FEED_URL || `${import.meta.env.BASE_URL}tips.json`

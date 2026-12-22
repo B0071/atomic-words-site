@@ -15,11 +15,17 @@ export default function TipCard({ tip, compact = false, href }) {
   const t = useT().tips
   return (
     <article className={`card-box tip-card${compact ? ' tip-card--compact' : ''}`} id={compact ? undefined : tipAnchor(tip.id)}>
+      {tip.image && <img className="tip-image" src={tip.image} alt="" loading="lazy" decoding="async" />}
       <div className="mono-label tip-date">
         <TipDate date={tip.date} />
       </div>
       <h3 className="tip-title">{compact && href ? <a href={href}>{tip.title}</a> : tip.title}</h3>
-      {tip.body && <p className="tip-body">{tip.body}</p>}
+      {compact || !tip.html ? (
+        tip.body && <p className="tip-body">{tip.body}</p>
+      ) : (
+        // Sanitised in telegramHtml.js: only Telegram's formatting tags and https links survive.
+        <div className="tip-body tip-html" dangerouslySetInnerHTML={{ __html: tip.html }} />
+      )}
       {!compact && tip.url && (
         <a className="tip-source" href={tip.url} target="_blank" rel="noopener noreferrer">
           {t.onTelegram}

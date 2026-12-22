@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { TIPS_FEED_URL } from '../links'
+import { sanitizeTelegramHtml } from './telegramHtml'
 
 // One request per page load, shared by the strip and the Tips page.
 let feedPromise = null
@@ -22,25 +23,42 @@ function loadFeed() {
 
 const firstLine = (text) => text.split('\n').find((l) => l.trim())?.trim() || ''
 
-// Keep only well-formed tips, newest first. Text is shown as plain text, never as HTML.
+const safeUrl = (u) => {
+  if (typeof u !== 'string' || !u.trim()) return null
+  try {
+    const url = new URL(u, window.location.href)
+    return url.protocol === 'https:' || url.origin === window.location.origin ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+// Keep only well-formed tips, newest first.
+// A tip has either `html` (a Telegram caption, sanitised before display) or plain `text`.
 function normalize(list) {
   if (!Array.isArray(list)) return []
   return list
-    .filter((t) => t && t.id != null && typeof t.text === 'string' && t.text.trim() && !Number.isNaN(Date.parse(t.date)))
+    .filter((t) => t && t.id != null && !Number.isNaN(Date.parse(t.date)))
     .map((t) => {
-      const text = t.text.trim()
-      const title = typeof t.title === 'string' && t.title.trim() ? t.title.trim() : firstLine(text)
-      // If the title is just the text's first line, don't repeat it in the body.
-      const body = text.startsWith(title) ? text.slice(title.length).trim() : text
+      const fromHtml = typeof t.html === 'string' && t.html.trim() ? sanitizeTelegramHtml(t.html) : null
+      const text = fromHtml ? fromHtml.text : typeof t.text === 'string' ? t.text.trim() : ''
+      if (!text) return null
+      let title = typeof t.title === 'string' && t.title.trim() ? t.title.trim() : firstLine(text)
+      // Plain text: if the title is just the first line, don't repeat it in the body.
+      const body = !fromHtml && text.startsWith(title) ? text.slice(title.length).trim() : text
+      if (!title) title = body.slice(0, 80)
       return {
         id: String(t.id),
         date: new Date(t.date),
         title,
         body,
+        html: fromHtml?.html || null,
+        image: safeUrl(t.image),
         url: typeof t.url === 'string' && /^https:\/\//.test(t.url) ? t.url : null,
         lang: typeof t.lang === 'string' ? t.lang : null,
       }
     })
+    .filter(Boolean)
     .sort((a, b) => b.date - a.date)
 }
 

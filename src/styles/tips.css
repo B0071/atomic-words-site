@@ -87,3 +87,28 @@
     display: none;
   }
 }
+
+.tip-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) / 2);
+}
+
+.tip-card--compact .tip-image {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.tip-html blockquote {
+  margin: 8px 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--border);
+}
+
+.tip-html pre,
+.tip-html code {
+  font-family: var(--font-mono, monospace);
+  white-space: pre-wrap;
+}
