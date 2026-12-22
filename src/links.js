@@ -10,5 +10,5 @@ export const botLinkProps = { href: BOT_URL, target: '_blank', rel: 'noopener no
 // Set VITE_TIPS_FEED_URL at build time to point it at the app's feed.
 export const TIPS_FEED_URL = import.meta.env.VITE_TIPS_FEED_URL || `${import.meta.env.BASE_URL}tips.json`
 
-// Public Telegram channel where Tips are posted. Null hides the "Follow the channel" link.
-export const CHANNEL_URL = null
+// Public Telegram channel where Tips are posted. Shown as the "Follow the channel" link on the Tips page.
+export const CHANNEL_URL = 'https://t.me/atomicwordstips'
