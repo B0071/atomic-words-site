@@ -21,6 +21,17 @@ function loadFeed() {
   return feedPromise
 }
 
+// Channel posts end with sign-off lines (bot and channel handles) and hashtags.
+// They make sense in Telegram, not on the site, so drop them from the end of the caption.
+const FOOTER_LINE = /@atomic_words_bot|@atomicwordstips|^(#[\p{L}\p{N}_]+\s*)+$/u
+const stripTags = (line) => line.replace(/<[^>]*>/g, '').trim()
+
+function trimFooter(html) {
+  const lines = html.split('\n')
+  while (lines.length && (!stripTags(lines.at(-1)) || FOOTER_LINE.test(stripTags(lines.at(-1))))) lines.pop()
+  return lines.join('\n')
+}
+
 const firstLine = (text) => text.split('\n').find((l) => l.trim())?.trim() || ''
 
 const safeUrl = (u) => {
@@ -40,7 +51,7 @@ function normalize(list) {
   return list
     .filter((t) => t && t.id != null && !Number.isNaN(Date.parse(t.date)))
     .map((t) => {
-      const fromHtml = typeof t.html === 'string' && t.html.trim() ? sanitizeTelegramHtml(t.html) : null
+      const fromHtml = typeof t.html === 'string' && t.html.trim() ? sanitizeTelegramHtml(trimFooter(t.html)) : null
       const text = fromHtml ? fromHtml.text : typeof t.text === 'string' ? t.text.trim() : ''
       if (!text) return null
       let title = typeof t.title === 'string' && t.title.trim() ? t.title.trim() : firstLine(text)
