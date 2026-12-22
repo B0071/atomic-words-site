@@ -542,6 +542,8 @@ export default {
     back: '← Back to Atomic Words',
     follow: 'Follow the channel on Telegram\u00a0→',
     openImage: 'Open the picture full size',
+    showMore: 'Show more',
+    showLess: 'Show less',
     onTelegram: 'Open on Telegram\u00a0→',
     loading: 'Loading tips…',
     error: 'Tips couldn’t be loaded right now. Please try again later.',

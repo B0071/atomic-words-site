@@ -25,29 +25,8 @@
   min-width: 0;
 }
 
-/* Tips page: a small picture beside the text instead of a full-width banner. */
-.tips-list .tip-card {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
-  padding: 16px;
-}
-
-.tips-list .tip-card:not(:has(.tip-image)) {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 .tip-image-link {
   display: block;
-}
-
-@media (max-width: 600px) {
-  .tips-list .tip-card {
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 14px;
-    padding: 14px;
-  }
 }
 
 .tip-title {
@@ -100,10 +79,57 @@
   text-decoration: none;
 }
 
+/* Tips page: a grid of cards, three per row on wide screens. */
 .tips-list {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  max-width: 820px;
+}
+
+/* Cards in a row share one height; the Telegram link sits at the bottom. */
+.tip-content {
+  flex: 1;
+}
+
+.tip-content .tip-source {
+  margin-top: auto;
+}
+
+@media (max-width: 1000px) {
+  .tips-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .tips-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tips-list > p {
+  grid-column: 1 / -1;
+}
+
+/* Long captions are cut to a few lines until "Show more" is pressed. */
+.tip-body.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tip-more {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 .tips-list .tip-card {

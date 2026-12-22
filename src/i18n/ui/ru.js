@@ -541,6 +541,8 @@ export default {
     back: '← Назад на Atomic Words',
     follow: 'Подписаться на канал в Telegram\u00a0→',
     openImage: 'Открыть картинку в полном размере',
+    showMore: 'Показать полностью',
+    showLess: 'Свернуть',
     onTelegram: 'Открыть в Telegram\u00a0→',
     loading: 'Загружаем советы…',
     error: 'Не удалось загрузить советы. Попробуйте позже.',
