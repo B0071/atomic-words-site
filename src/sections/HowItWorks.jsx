@@ -29,7 +29,7 @@ const STEP_ICONS = [
   ),
 ]
 
-export default function HowItWorks() {
+export default function HowItWorks({ children }) {
   const t = useT().how
   return (
     <Section id="how-it-works">
@@ -51,6 +51,7 @@ export default function HowItWorks() {
           </div>
         ))}
       </div>
+      {children}
     </Section>
   )
 }

@@ -204,7 +204,7 @@ function PaceCalculator() {
   )
 }
 
-export default function ForgettingCurve() {
+export default function ForgettingCurve({ children }) {
   const t = useT().curve
   // Bumping this redraws the curve: on load, on the replay button, and
   // whenever the section scrolls back into view.
@@ -221,6 +221,7 @@ export default function ForgettingCurve() {
         <RecallCurve playCount={playCount} onReplay={replay} />
         <PaceCalculator />
       </div>
+      {children}
     </Section>
   )
 }

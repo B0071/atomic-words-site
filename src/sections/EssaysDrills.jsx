@@ -1,16 +1,13 @@
-import Section from '../components/Section'
+import Part from '../components/Part'
+import SectionHeader from '../components/SectionHeader'
 import { useContent, useT } from '../i18n/useI18n'
 
-export default function EssaysDrills() {
+export default function EssaysDrills({ embedded = false }) {
   const t = useT().essays
   const { essaysDrills } = useContent()
   return (
-    <Section id="essays-drills">
-      <div className="eyebrow-row">
-        <span className="eyebrow-tag">■ {t.eyebrow}</span>
-        <span className="mono-label">{t.label}</span>
-      </div>
-      <h2>{t.title}</h2>
+    <Part id="essays-drills" embedded={embedded}>
+      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title} sub={embedded} />
       <div className="grid-2 mt-18">
         {essaysDrills.map((e) => (
           <div key={e.title} className="card-box">
@@ -22,6 +19,6 @@ export default function EssaysDrills() {
           </div>
         ))}
       </div>
-    </Section>
+    </Part>
   )
 }

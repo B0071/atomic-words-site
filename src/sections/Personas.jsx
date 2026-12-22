@@ -192,7 +192,7 @@ function PersonaPanel({ persona, mode, onModeChange, stepper }) {
   )
 }
 
-export default function Personas() {
+export default function Personas({ children }) {
   const t = useT().personas
   const { personas } = useContent()
   const [personaId, setPersonaId] = useState(personas[0].id)
@@ -279,6 +279,7 @@ export default function Personas() {
           />
         </div>
       </div>
+      {children}
     </Section>
   )
 }

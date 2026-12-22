@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react'
-import Section from '../components/Section'
+import Part from '../components/Part'
 import SectionHeader from '../components/SectionHeader'
 import Rich from '../components/Rich'
 import { useContent, useT } from '../i18n/useI18n'
 
 const REGISTERS = ['all', 'workplace', 'academic']
 
-export default function CollocationLab() {
+export default function CollocationLab({ embedded = false }) {
   const t = useT().lab
   const { collocationBricks } = useContent()
   const [register, setRegister] = useState('all')
@@ -36,8 +36,8 @@ export default function CollocationLab() {
   }
 
   return (
-    <Section id="collocation-lab">
-      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title}>
+    <Part id="collocation-lab" embedded={embedded}>
+      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title} sub={embedded}>
         <Rich text={t.lead} />
       </SectionHeader>
 
@@ -142,6 +142,6 @@ export default function CollocationLab() {
           </div>
         </div>
       </div>
-    </Section>
+    </Part>
   )
 }

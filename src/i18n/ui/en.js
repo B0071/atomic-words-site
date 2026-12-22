@@ -14,6 +14,7 @@ export default {
   },
 
   nav: {
+    tryIt: 'Try it',
     home: 'Atomic Words Home',
     primary: 'Primary navigation',
     problem: 'Problem',
@@ -72,7 +73,7 @@ export default {
   },
 
   how: {
-    eyebrow: 'ACT II // HOW IT WORKS',
+    eyebrow: 'ACT III // HOW IT WORKS',
     label: 'THREE QUIET STEPS',
     title: 'Capture one brick. Review before it fades. Speak under pressure.',
     lead: 'No 40-card cramming marathons. Just [[one word with its real collocation]], returned right inside the 80–85% recall window.',
@@ -96,7 +97,9 @@ export default {
   },
 
   demo: {
-    eyebrow: 'ACT III // TRY ONE BRICK',
+    tabsLabel: 'Demo',
+    tabs: { word: 'Word card', lab: 'Collocation lab' },
+    eyebrow: 'ACT IV // TRY ONE BRICK',
     label: 'NO SIGNUP REQUIRED',
     title: 'Test a single brick right now.',
     lead: 'Pick a word, check its [[collocation and pronunciation]], and test active recall in one tap.',
@@ -108,7 +111,7 @@ export default {
   },
 
   curve: {
-    eyebrow: 'ACT // THE FORGETTING CURVE',
+    eyebrow: 'ACT II // THE PROBLEM',
     label: '30-DAY RETENTION MODEL',
     title: 'Cramming feels productive on Sunday. By Day 30, most of it is gone.',
     lead: 'In a typical Sunday cram dump, [[most are fading within a week and mostly gone within a month]]. Same words. Different method.',
@@ -182,7 +185,7 @@ export default {
   },
 
   personas: {
-    eyebrow: 'ACT // IS IT FOR YOU?',
+    eyebrow: 'ACT V // IS IT FOR YOU?',
     label: '7 COMPOSITE LEARNERS',
     title: 'Which of these sounds like you?',
     lead: 'Composite personas. Illustrative 90-day outcomes.',
@@ -221,6 +224,7 @@ export default {
   },
 
   fit: {
+    moreChecks: 'Two quick self-checks (2 min) ▾',
     eyebrow: 'ACT // HONEST FIT CHECK',
     label: 'NO HARD SELL',
     title: 'The best method is the one that’s already working.',
@@ -289,7 +293,7 @@ export default {
   },
 
   xray: {
-    eyebrow: 'ACT // VOCABULARY HEALTH X-RAY',
+    eyebrow: 'ACT VI // VOCABULARY HEALTH X-RAY',
     label: 'SAMPLE LEARNER DATA',
     title: 'Most apps show streaks and XP. Atomic Words shows what is actually sticking.',
     previewTier: 'PREVIEW TIER:',
@@ -511,13 +515,13 @@ export default {
   },
 
   faq: {
-    eyebrow: 'ACT // FAQ',
+    eyebrow: 'ACT IX // FAQ',
     label: 'STRAIGHT ANSWERS',
     title: 'Questions learners ask before laying Brick #1.',
   },
 
   final: {
-    eyebrow: 'ACT IX // START HERE',
+    eyebrow: 'ACT X // START HERE',
     label: 'ONE BRICK TODAY',
     title: 'Save another 30-word PDF and forget it by Friday, or lay one brick today and still own it next month.',
     stepLabel: 'STEP 02 // OPEN THE BOT: NO ACCOUNT NEEDED',

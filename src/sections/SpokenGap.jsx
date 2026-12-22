@@ -1,4 +1,4 @@
-import Section from '../components/Section'
+import Part from '../components/Part'
 import SectionHeader from '../components/SectionHeader'
 import Rich from '../components/Rich'
 import { useT } from '../i18n/useI18n'
@@ -56,11 +56,11 @@ function GapCard({ left, right, stageLabel, vehicle, children }) {
   )
 }
 
-export default function SpokenGap() {
+export default function SpokenGap({ embedded = false }) {
   const t = useT().gap
   return (
-    <Section id="spoken-gap">
-      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title}>
+    <Part id="spoken-gap" embedded={embedded}>
+      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title} sub={embedded}>
         <Rich text={t.lead} />
       </SectionHeader>
 
@@ -72,6 +72,6 @@ export default function SpokenGap() {
           <Rich text={t.speakBody} />
         </GapCard>
       </div>
-    </Section>
+    </Part>
   )
 }

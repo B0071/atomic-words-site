@@ -78,7 +78,7 @@ function ComparisonDetail({ app, onReportError }) {
   )
 }
 
-export default function Comparison({ onRequestComparison }) {
+export default function Comparison({ onRequestComparison, children }) {
   const t = useT().compare
   const { comparisons } = useContent()
   const searchable = Object.keys(comparisons).filter((name) => !coreComparisonApps.includes(name))
@@ -151,6 +151,7 @@ export default function Comparison({ onRequestComparison }) {
           {t.request}
         </button>
       </div>
+      {children}
     </Section>
   )
 }
