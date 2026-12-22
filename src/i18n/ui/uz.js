@@ -541,6 +541,8 @@ export default {
     back: '← Atomic Words sahifasiga qaytish',
     follow: 'Telegram kanaliga obuna boʻling\u00a0→',
     openImage: 'Rasmni toʻliq oʻlchamda ochish',
+    showMore: 'Koʻproq koʻrsatish',
+    showLess: 'Kamroq koʻrsatish',
     onTelegram: 'Telegramda ochish\u00a0→',
     loading: 'Maslahatlar yuklanmoqda…',
     error: 'Maslahatlarni hozir yuklab boʻlmadi. Birozdan keyin qayta urinib koʻring.',

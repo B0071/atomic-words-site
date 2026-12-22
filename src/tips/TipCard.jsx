@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useLanguage, useT } from '../i18n/useI18n'
 import { tipAnchor } from './useTips'
 
@@ -13,6 +14,16 @@ export function TipDate({ date }) {
 // Otherwise the full tip, as on the Tips page.
 export default function TipCard({ tip, compact = false, href }) {
   const t = useT().tips
+  const bodyRef = useRef(null)
+  const [expanded, setExpanded] = useState(false)
+  const [overflows, setOverflows] = useState(false)
+
+  // Offer "Show more" only when the clamp actually hides text.
+  useLayoutEffect(() => {
+    const el = bodyRef.current
+    if (!compact && el && !expanded) setOverflows(el.scrollHeight > el.clientHeight + 1)
+  }, [compact, expanded, tip.html])
+
   return (
     <article className={`card-box tip-card${compact ? ' tip-card--compact' : ''}`} id={compact ? undefined : tipAnchor(tip.id)}>
       {tip.image &&
@@ -33,7 +44,16 @@ export default function TipCard({ tip, compact = false, href }) {
         tip.body && <p className="tip-body">{tip.body}</p>
       ) : (
         // Sanitised in telegramHtml.js: only Telegram's formatting tags and https links survive.
-        <div className="tip-body tip-html" dangerouslySetInnerHTML={{ __html: tip.html }} />
+        <div
+          ref={bodyRef}
+          className={`tip-body tip-html${expanded ? '' : ' is-clamped'}`}
+          dangerouslySetInnerHTML={{ __html: tip.html }}
+        />
+      )}
+      {!compact && tip.html && (overflows || expanded) && (
+        <button type="button" className="tip-more" aria-expanded={expanded} onClick={() => setExpanded((e) => !e)}>
+          {expanded ? t.showLess : t.showMore}
+        </button>
       )}
       {!compact && tip.url && (
         <a className="tip-source" href={tip.url} target="_blank" rel="noopener noreferrer">
