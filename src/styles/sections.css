@@ -280,3 +280,38 @@
 
 /* Long crammed words (e.g. "perspicacious") may break rather than widen the card on tiny screens. */
 .specimen-item { overflow-wrap: anywhere; }
+
+/* A section merged into the one above it: a dashed rule, then a smaller header. */
+.sub-part {
+  margin-top: 44px;
+  padding-top: 32px;
+  border-top: 1px dashed var(--border-soft);
+}
+
+.part-title {
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+/* The honest fit check's two longer quizzes, folded away until asked for. */
+.fit-more > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.fit-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fit-more[open] > summary {
+  margin-bottom: 4px;
+}
+
+/* Inside the "Try a brick" tabs the tab row already separates the demos. */
+.demo-panel > .sub-part {
+  margin-top: 20px;
+  padding-top: 0;
+  border-top: 0;
+}

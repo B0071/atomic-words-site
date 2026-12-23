@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import Section from '../components/Section'
+import Part from '../components/Part'
 import SectionHeader from '../components/SectionHeader'
 import Rich from '../components/Rich'
 import { fill } from '../i18n/format'
 import { useContent, useT } from '../i18n/useI18n'
 
-export default function BrickDemo() {
+export default function BrickDemo({ embedded = false }) {
   const t = useT().demo
   const { brickDemoWords } = useContent()
   const [index, setIndex] = useState(0)
@@ -26,10 +26,13 @@ export default function BrickDemo() {
   }
 
   return (
-    <Section id="product-demo">
-      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title}>
-        <Rich text={t.lead} />
-      </SectionHeader>
+    <Part id="word-card" embedded={embedded}>
+      {/* Inside the "Try a brick" section the outer header already says all this. */}
+      {!embedded && (
+        <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title}>
+          <Rich text={t.lead} />
+        </SectionHeader>
+      )}
 
       <div className="card-box mt-20">
         <div className="pill-row" role="tablist" aria-label={t.wordsLabel}>
@@ -82,6 +85,6 @@ export default function BrickDemo() {
           </div>
         </div>
       </div>
-    </Section>
+    </Part>
   )
 }

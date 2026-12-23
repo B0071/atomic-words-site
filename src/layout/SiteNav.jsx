@@ -18,35 +18,28 @@ const PRIMARY_LINKS = [
 ]
 
 const MORE_LINKS_BEFORE_SHOP = [
-  ['#fit-check', 'fitCheck'],
-  ['#testimonials', 'testimonials'],
   ['#switching', 'switching'],
-  ['#essays-drills', 'essays'],
-  ['#merch-teaser', 'merch'],
 ]
 const MORE_LINKS_AFTER_SHOP = [
   [TIPS_PAGE, 'tips'],
-  ['#talk-to-us', 'talk'],
   ['#faq', 'faq'],
+  ['#talk-to-us', 'talk'],
 ]
 
 const DRAWER_LINKS_BEFORE_SHOP = [
   ['#problem', 'problem'],
   ['#how-it-works', 'method'],
+  ['#product-demo', 'tryIt'],
   ['#personas', 'forYou'],
-  ['#fit-check', 'fitCheck'],
   ['#health-xray', 'xray'],
   ['#pricing', 'pricing'],
-  ['#testimonials', 'testimonials'],
   ['#comparison', 'compare'],
   ['#switching', 'switching'],
-  ['#essays-drills', 'essays'],
-  ['#merch-teaser', 'merchTeaser'],
 ]
 const DRAWER_LINKS_AFTER_SHOP = [
   [TIPS_PAGE, 'tips'],
-  ['#talk-to-us', 'talkDrawer'],
   ['#faq', 'faq'],
+  ['#talk-to-us', 'talkDrawer'],
   ['#final-cta', 'startFree'],
 ]
 

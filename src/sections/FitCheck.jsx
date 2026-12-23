@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Section from '../components/Section'
+import Part from '../components/Part'
 import SectionHeader from '../components/SectionHeader'
 import Rich from '../components/Rich'
 import { isEmail } from '../hooks/validation'
@@ -204,11 +204,11 @@ function HybridReminder() {
   )
 }
 
-export default function FitCheck() {
+export default function FitCheck({ embedded = false }) {
   const t = useT().fit
   return (
-    <Section id="fit-check" className="section-inverted fit-check-section">
-      <SectionHeader eyebrow={t.eyebrow} label={t.label} face="•_•" title={t.title}>
+    <Part id="fit-check" embedded={embedded} className={embedded ? '' : 'section-inverted fit-check-section'}>
+      <SectionHeader eyebrow={t.eyebrow} label={t.label} face="•_•" title={t.title} sub={embedded}>
         <Rich text={t.lead} />
       </SectionHeader>
 
@@ -232,9 +232,12 @@ export default function FitCheck() {
         </div>
       </div>
 
-      <TenWordTest />
-      <SwitchQuiz />
+      <details className="fit-more mt-20">
+        <summary className="btn-outline">{t.moreChecks}</summary>
+        <TenWordTest />
+        <SwitchQuiz />
+      </details>
       <HybridReminder />
-    </Section>
+    </Part>
   )
 }

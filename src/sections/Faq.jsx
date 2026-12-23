@@ -24,7 +24,7 @@ function FaqItem({ item, idx }) {
   )
 }
 
-export default function Faq() {
+export default function Faq({ children }) {
   const t = useT().faq
   const { faqs } = useContent()
   return (
@@ -39,6 +39,7 @@ export default function Faq() {
           <FaqItem key={idx} item={item} idx={idx} />
         ))}
       </div>
+      {children}
     </Section>
   )
 }

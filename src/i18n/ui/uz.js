@@ -13,6 +13,7 @@ export default {
   },
 
   nav: {
+    tryIt: 'Sinab koʻring',
     home: 'Atomic Words bosh sahifasi',
     primary: 'Asosiy menyu',
     problem: 'Muammo',
@@ -71,7 +72,7 @@ export default {
   },
 
   how: {
-    eyebrow: 'II QISM // QANDAY ISHLAYDI',
+    eyebrow: 'III QISM // QANDAY ISHLAYDI',
     label: 'UCHTA OSOYISHTA QADAM',
     title: 'Bitta gʻishtni saqlang. Unutilmasdan takrorlang. Bosim ostida gapiring.',
     lead: '40 ta kartochkali yodlash marafonlari yoʻq. Faqat [[bitta soʻz va uning tabiiy birikmasi]], u 80–85% eslash oraligʻida sizga qaytariladi.',
@@ -95,7 +96,9 @@ export default {
   },
 
   demo: {
-    eyebrow: 'III QISM // BITTA GʻISHTNI SINAB KOʻRING',
+    tabsLabel: 'Namuna',
+    tabs: { word: 'Soʻz kartasi', lab: 'Birikmalar laboratoriyasi' },
+    eyebrow: 'IV QISM // BITTA GʻISHTNI SINAB KOʻRING',
     label: 'ROʻYXATDAN OʻTISH SHART EMAS',
     title: 'Bitta gʻishtni hoziroq sinab koʻring.',
     lead: 'Soʻzni tanlang, uning [[birikmasi va talaffuzini]] koʻring va faol eslashni bir bosishda sinang.',
@@ -107,7 +110,7 @@ export default {
   },
 
   curve: {
-    eyebrow: 'QISM // UNUTISH EGRI CHIZIGʻI',
+    eyebrow: 'II QISM // MUAMMO',
     label: '30 KUNLIK ESLAB QOLISH MODELI',
     title: 'Yakshanba kuni bosib yodlash samarali tuyuladi. 30-kunga kelib esa uning koʻp qismi yoʻqoladi.',
     lead: 'Odatiy yakshanba yodlamasida [[soʻzlarning koʻpi bir hafta ichida xiralashadi, bir oyda esa deyarli yoʻqoladi]]. Soʻzlar bir xil. Usul boshqa.',
@@ -181,7 +184,7 @@ export default {
   },
 
   personas: {
-    eyebrow: 'QISM // SIZGA MOSMI?',
+    eyebrow: 'V QISM // SIZGA MOSMI?',
     label: '7 TA UMUMLASHGAN OʻQUVCHI',
     title: 'Ulardan qaysi biri sizga oʻxshaydi?',
     lead: 'Umumlashgan obrazlar. 90 kunlik natijalar namuna sifatida.',
@@ -220,6 +223,7 @@ export default {
   },
 
   fit: {
+    moreChecks: 'Ikki tezkor oʻz-oʻzini tekshirish (2 daqiqa) ▾',
     eyebrow: 'QISM // HALOL MOSLIK TESTI',
     label: 'MAJBURLASHSIZ',
     title: 'Eng yaxshi usul — allaqachon ishlab turgan usul.',
@@ -288,7 +292,7 @@ export default {
   },
 
   xray: {
-    eyebrow: 'QISM // SOʻZ BOYLIGI SALOMATLIGI: X-RAY',
+    eyebrow: 'VI QISM // SOʻZ BOYLIGI SALOMATLIGI: X-RAY',
     label: 'NAMUNA OʻQUVCHI MAʼLUMOTLARI',
     title: 'Koʻp ilovalar streak va XP koʻrsatadi. Atomic Words esa nima rostdan yodda qolayotganini koʻrsatadi.',
     previewTier: 'TARIFNI KOʻRISH:',
@@ -510,13 +514,13 @@ export default {
   },
 
   faq: {
-    eyebrow: 'QISM // SAVOLLAR',
+    eyebrow: 'IX QISM // SAVOLLAR',
     label: 'TOʻGʻRIDAN-TOʻGʻRI JAVOBLAR',
     title: '1-gʻishtni qoʻyishdan oldin oʻquvchilar beradigan savollar.',
   },
 
   final: {
-    eyebrow: 'IX QISM // SHU YERDAN BOSHLANG',
+    eyebrow: 'X QISM // SHU YERDAN BOSHLANG',
     label: 'BUGUN BITTA GʻISHT',
     title: 'Yana bitta 30 soʻzlik PDF saqlab, jumagacha unuting — yoki bugun bitta gʻisht qoʻying va keyingi oyda ham uni biling.',
     stepLabel: '02-QADAM // BOTNI OCHING: HISOB SHART EMAS',

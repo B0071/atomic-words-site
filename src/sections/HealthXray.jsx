@@ -52,7 +52,7 @@ function XrayCard({ item, locked, onUnlock }) {
   )
 }
 
-export default function HealthXray() {
+export default function HealthXray({ children }) {
   const t = useT().xray
   const { xrayItems } = useContent()
   const [proView, setProView] = useState(false)
@@ -78,6 +78,7 @@ export default function HealthXray() {
           <XrayCard key={item.id} item={item} locked={!proView && item.proOnly} onUnlock={() => setProView(true)} />
         ))}
       </div>
+      {children}
     </Section>
   )
 }

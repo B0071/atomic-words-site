@@ -5,21 +5,18 @@ import Footer from './layout/Footer'
 import StickyMobileCta from './layout/StickyMobileCta'
 import Hero from './sections/Hero'
 import HowItWorks from './sections/HowItWorks'
-import BrickDemo from './sections/BrickDemo'
+import TryABrick from './sections/TryABrick'
 import ForgettingCurve from './sections/ForgettingCurve'
 import SpokenGap from './sections/SpokenGap'
 import WhyABrick from './sections/WhyABrick'
-import CollocationLab from './sections/CollocationLab'
 import LatestTips from './sections/LatestTips'
 import Personas from './sections/Personas'
 import FitCheck from './sections/FitCheck'
 import HealthXray from './sections/HealthXray'
 import Pricing from './sections/Pricing'
-import Testimonials from './sections/Testimonials'
 import Comparison from './sections/Comparison'
 import Switching from './sections/Switching'
 import EssaysDrills from './sections/EssaysDrills'
-import MerchTeaser from './sections/MerchTeaser'
 import TalkToUs from './sections/TalkToUs'
 import Faq from './sections/Faq'
 import FinalCta from './sections/FinalCta'
@@ -68,24 +65,27 @@ export default function App() {
           quiz answers, form input and so on survive a visit to the shop. */}
       <main id="landingView" hidden={shopOpen}>
         <Hero />
-        <HowItWorks />
-        <BrickDemo />
-        <ForgettingCurve />
-        <SpokenGap />
-        <WhyABrick />
-        <CollocationLab />
+        <ForgettingCurve>
+          <SpokenGap embedded />
+        </ForgettingCurve>
+        <HowItWorks>
+          <WhyABrick embedded />
+        </HowItWorks>
+        <TryABrick />
         <LatestTips />
-        <Personas />
-        <FitCheck />
-        <HealthXray />
+        <Personas>
+          <FitCheck embedded />
+        </Personas>
+        <HealthXray>
+          <EssaysDrills embedded />
+        </HealthXray>
         <Pricing />
-        <Testimonials />
-        <Comparison onRequestComparison={() => openTalkTab('compare')} />
-        <Switching onRequestImport={() => openTalkTab('import')} />
-        <EssaysDrills />
-        <MerchTeaser onOpenShop={openShop} />
-        <TalkToUs tab={talkTab} onTabChange={setTalkTab} />
-        <Faq />
+        <Comparison onRequestComparison={() => openTalkTab('compare')}>
+          <Switching embedded onRequestImport={() => openTalkTab('import')} />
+        </Comparison>
+        <Faq>
+          <TalkToUs embedded tab={talkTab} onTabChange={setTalkTab} />
+        </Faq>
         <FinalCta />
       </main>
 

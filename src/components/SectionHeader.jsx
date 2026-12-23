@@ -1,5 +1,16 @@
 // "■ ACT // …" eyebrow row, headline and optional lead paragraph.
-export default function SectionHeader({ eyebrow, label, face, title, children }) {
+// With `sub`, it is the smaller header of a part inside a section:
+// just the mono label, an h3 and the lead.
+export default function SectionHeader({ eyebrow, label, face, title, sub = false, children }) {
+  if (sub) {
+    return (
+      <>
+        <span className="mono-label">{label}</span>
+        <h3 className="part-title">{title}</h3>
+        {children && <p className="lead-copy">{children}</p>}
+      </>
+    )
+  }
   return (
     <>
       <div className="eyebrow-row">

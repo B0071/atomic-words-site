@@ -1,4 +1,4 @@
-import Section from '../components/Section'
+import Part from '../components/Part'
 import SectionHeader from '../components/SectionHeader'
 import Rich from '../components/Rich'
 import { useContent, useT } from '../i18n/useI18n'
@@ -14,12 +14,12 @@ function downloadCsvTemplate() {
   URL.revokeObjectURL(url)
 }
 
-export default function Switching({ onRequestImport }) {
+export default function Switching({ onRequestImport, embedded = false }) {
   const t = useT().switching
   const { migrationGuides } = useContent()
   return (
-    <Section id="switching">
-      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title}>
+    <Part id="switching" embedded={embedded}>
+      <SectionHeader eyebrow={t.eyebrow} label={t.label} title={t.title} sub={embedded}>
         <Rich text={t.lead} />
       </SectionHeader>
 
@@ -62,6 +62,6 @@ export default function Switching({ onRequestImport }) {
         ))}
       </div>
       <p className="mono-label mt-12">{t.privacy}</p>
-    </Section>
+    </Part>
   )
 }
